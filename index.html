@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eceeea">
+  <meta name="color-scheme" content="light">
+  <title>Stranger Talk Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/phase-one.css">
+</head>
+<body data-screen="entry" data-signal="ordinary">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+  <header class="global-bar">
+    <button class="wordmark" data-action="home">STRANGER TALK PARTY</button>
+    <div class="global-state"><span id="signalLabel">SIGNAL MUTED</span><button class="icon-button" data-action="audio-settings" aria-label="打开声音控制" aria-haspopup="dialog">♪</button><button class="icon-button" data-action="fullscreen" aria-label="切换全屏">□</button></div>
+  </header>
+
+  <main>
+    <section class="screen is-active entry" data-view="entry">
+      <div class="scene" data-scene="entry"></div>
+      <div class="entry-copy">
+        <p class="kicker">HAWKINS · INDIANA · 1983</p>
+        <h1>Stranger<br>Talk Party</h1>
+        <p>朋友围绕同一个信号，从轻松问题进入 White Void，并共同面对来自颠倒世界的异常事件。</p>
+        <button class="primary-action" data-action="rules"><span>进入 Hawkins</span><i>↗</i></button>
+      </div>
+      <p class="archive-coordinate">FILE 001 · FRIENDS DON'T LIE · STRANGERS TALK</p>
+    </section>
+
+    <section class="screen rules" data-view="rules">
+      <div class="scene" data-scene="rules"></div>
+      <div class="rule-copy"><p class="kicker">DOOR 01 · FIELD PROTOCOL</p><span id="ruleCount" class="folio">01 / 03</span><h2 id="ruleTitle">SIGNAL</h2><p id="ruleText"></p></div>
+      <div id="ruleMark" class="rule-mark">I</div>
+      <nav class="rule-nav"><button data-action="rule-prev">← PREVIOUS</button><div id="ruleDots"></div><button data-action="rule-next">NEXT →</button></nav>
+    </section>
+
+    <section class="screen party" data-view="party">
+      <div class="scene" data-scene="party"></div>
+      <div class="party-copy"><p class="kicker">SUBJECT INDEX · <span id="playerCount">0 / 8 PLAYERS</span></p><h2>Assemble<br>the Party.</h2><p>输入名字并选择一份 Hawkins 身份。每个角色拥有一次能力，001 对应 Henry。</p><label>PLAYER NAME<input id="playerName" maxlength="16" autocomplete="off" placeholder="输入玩家名字"></label><div id="roster" class="roster"></div></div>
+      <article class="character-file"><figure><img id="featuredPortrait" alt=""><figcaption>SUBJECT <span id="subjectNumber">001</span></figcaption></figure><div><p class="kicker">CURRENT SELECTION</p><h3 id="featuredName">HENRY</h3><strong id="abilityName"></strong><p id="abilityDescription"></p></div></article>
+      <div class="character-dock"><button data-action="characters-prev" aria-label="上一组角色">←</button><div id="characterRail" class="character-rail" role="listbox"></div><button data-action="characters-next" aria-label="下一组角色">→</button><button class="secondary-action" data-action="add-player">确认角色</button><button id="startButton" class="primary-action compact" data-action="start" disabled><span>开始游戏</span><i>↗</i></button></div>
+    </section>
+
+    <section class="screen game" data-view="game">
+      <div class="scene" data-scene="game"></div>
+      <aside class="player-panel"><p class="kicker">CURRENT SUBJECT</p><div class="player-chip"><img id="currentPortrait" alt=""><div><strong id="currentPlayer">—</strong><span id="currentCharacter">—</span></div></div><p id="roundLabel" class="mono">ROUND 01 / 12</p><button id="abilityButton" class="ability-button" data-action="ability"><span id="currentAbility">ABILITY</span><small>AVAILABLE</small></button><button id="protocolButton" class="text-action" data-action="protocol">PROTOCOL · STABLE</button><button class="text-action" data-action="timer">ROOM TIMER</button></aside>
+
+      <div class="card-stage">
+        <header class="stage-header"><span id="actLabel">HAWKINS FREQUENCY</span><i></i><span id="signalType">ORDINARY SIGNAL</span></header>
+        <article id="storyCard" class="story-card signal-ordinary" tabindex="0" role="button" aria-label="揭开卡牌">
+          <div class="card-face card-back">
+            <img class="back-art cabinet-art" src="assets/card-backs/cabinet-index.png" alt="">
+            <img class="back-art worlds-light" src="assets/card-backs/two-worlds-light-landscape-source.png" alt="">
+            <img class="back-art worlds-dark" src="assets/card-backs/upside-down-landscape.png" alt="">
+            <div class="archive-frame"></div><span id="backCode" class="back-code">HAWKINS FILE</span><span id="revealHint" class="reveal-hint">TAP TO REVEAL</span><div id="holdProgress" class="hold-progress"></div>
+          </div>
+          <div class="card-face card-front"><div><p id="cardTag" class="kicker">HAWKINS FILE</p><h2 id="cardText">Signal awaiting.</h2><div id="cardOptions" class="card-options"></div></div><footer><span id="cardCounter">12 CARDS LEFT</span><span id="cardState">SIGNAL STABLE</span></footer></div>
+        </article>
+        <div id="roundActions" class="round-actions"><button id="closeGateButton" class="secondary-action" data-action="close-gate">CLOSE THE GATE</button><button id="answerDoneButton" class="primary-action compact" data-action="answer-done" disabled><span>回答完成</span><i>↗</i></button><button id="nextButton" class="primary-action compact" data-action="next" hidden><span>下一轮信号</span><i>↗</i></button></div>
+        <div id="echoPanel" class="echo-panel" hidden><p class="kicker">ROOM ECHO</p><p id="echoText"></p><button class="secondary-action" data-action="echo-done">封存回声</button></div>
+      </div>
+
+      <aside class="trace-panel"><p class="kicker">PARTY TRACE</p><h3>What remains<br>after each turn.</h3><div id="trace"></div></aside>
+    </section>
+
+    <section class="screen report" data-view="report">
+      <div class="scene" data-scene="report"></div>
+      <div class="report-copy"><p class="kicker">FINAL REPORT · ARCHIVE CLOSED</p><h2>The signal<br>fades at dawn.</h2><p>问题已经封存，但今晚留下的答案仍属于你们。</p><div id="reportStats" class="report-stats"></div><button class="primary-action" data-action="restart"><span>重新开始</span><i>↗</i></button></div>
+    </section>
+  </main>
+
+  <dialog id="gateDialog" class="archive-dialog"><form method="dialog"><p class="kicker">ANOMALOUS SIGNAL DETECTED</p><h2>Open the Gate?</h2><p>黑色信号可能改变整个房间。全场共同决定是否开启。</p><div class="dialog-actions"><button value="close" class="secondary-action" data-action="reject-special">关闭大门</button><button value="default" class="primary-action compact" data-action="accept-special"><span>打开裂缝</span><i>↗</i></button></div></form></dialog>
+  <dialog id="countdownDialog" class="countdown-dialog"><div><p class="kicker">ESTABLISHING CONNECTION</p><strong id="countdownValue">3</strong><p>Do you copy?</p></div></dialog>
+  <dialog id="protocolDialog" class="archive-dialog"><form method="dialog"><button class="dialog-close" value="close" aria-label="关闭">×</button><p class="kicker">ACTIVE PROTOCOL</p><h2 id="protocolTitle">Signal stable.</h2><p id="protocolText">当前没有生效的特殊协议。</p><button id="clearProtocol" class="secondary-action" data-action="clear-protocol">解除协议</button></form></dialog>
+  <dialog id="abilityConsentDialog" class="archive-dialog"><form method="dialog"><p class="kicker">CONSENT CHECK</p><h2>邀请，不是指定</h2><p id="abilityConsentText">这项能力需要另一名玩家自愿参与。拒绝不会消耗能力。</p><div class="dialog-actions"><button id="declineAbility" value="close" class="secondary-action">暂不使用</button><button id="confirmAbility" value="default" class="primary-action compact"><span>已有玩家同意</span><i>↗</i></button></div></form></dialog>
+  <dialog id="timerDialog" class="archive-dialog"><form method="dialog"><button class="dialog-close" value="close" aria-label="关闭">×</button><p class="kicker">ROOM TIMER</p><h2 id="timerReadout">00:00</h2><p>计时只帮助控制节奏，不限制任何玩家表达或关闭大门。</p><div class="timer-presets"><button type="button" data-seconds="30">30s</button><button type="button" data-seconds="60">1m</button><button type="button" data-seconds="120">2m</button><button type="button" data-seconds="0">STOP</button></div></form></dialog>
+  <dialog id="audioDialog" class="archive-dialog audio-dialog"><form method="dialog"><button class="dialog-close" value="close" aria-label="关闭">×</button><p class="kicker">SIGNAL CONTROL</p><h2>Sound Archive</h2><p>背景音乐建立 Hawkins 氛围，音效只会出现在揭牌、选择与特殊事件等关键时刻。</p><button id="audioToggle" type="button" class="audio-switch" aria-pressed="false"><span><b id="audioState">SIGNAL MUTED</b><small>总声音</small></span><i aria-hidden="true"></i></button><div class="audio-levels"><label><span>MUSIC</span><output id="musicValue">54</output><input id="musicLevel" type="range" min="0" max="100" value="54"></label><label><span>SFX</span><output id="sfxValue">72</output><input id="sfxLevel" type="range" min="0" max="100" value="72"></label></div></form></dialog>
+
+  <script type="module" src="scripts/phase-one.js"></script>
+</body>
+</html>

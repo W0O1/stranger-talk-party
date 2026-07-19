@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The White Archive — Material Card Backs</title>
+  <style>
+    @font-face{font-family:ArchiveSerif;src:local("Baskerville"),local("Times New Roman")}
+    @font-face{font-family:ArchiveSans;src:local("Noto Sans SC"),local("Microsoft YaHei")}
+    *{box-sizing:border-box}html,body{margin:0;background:#111}body{font-family:ArchiveSans,sans-serif;color:#171a1a}
+    .sheet{position:relative;width:1800px;height:1125px;overflow:hidden;padding:38px 50px 48px;background:#d9dddc;isolation:isolate}
+    .sheet:after,.card:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+    .top{height:102px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid rgba(24,28,28,.25)}
+    .eyebrow,.tag,.micro{font-family:"Arial Narrow","Bahnschrift Condensed",ArchiveSans,sans-serif;text-transform:uppercase;letter-spacing:.22em}
+    .eyebrow{font-size:9px;color:#7d252b;margin:0 0 10px}.top h1{margin:0;font:500 34px/1 ArchiveSerif,serif;letter-spacing:-.035em}
+    .tags{display:flex;gap:25px;padding-top:12px}.tag{font-size:8px;opacity:.58}.stage{position:relative;height:936px;padding-top:29px}
+    .intro{position:absolute;left:0;top:42px;width:258px}.number{font:500 76px/.8 ArchiveSerif,serif;color:#8e2930}.intro h2{margin:25px 0 13px;font:500 29px/1.05 ArchiveSerif,serif}.intro p{margin:0;color:#525b5a;font-size:12px;line-height:1.75}.palette{display:flex;gap:7px;margin-top:23px}.palette i{width:25px;height:5px;background:var(--c)}
+    .desktop-label{position:absolute;left:318px;top:18px}.mobile-label{position:absolute;right:216px;top:18px}.micro{font-size:7px;opacity:.55}
+    .card{position:absolute;overflow:hidden;background:#f0f1ed;box-shadow:0 34px 80px rgba(20,25,25,.18);color:#202526}
+    .wide{left:318px;top:53px;width:1000px;height:625px}.phone{right:18px;top:53px;width:310px;height:625px;border-radius:34px}.phone:before{content:"";position:absolute;z-index:25;left:50%;top:11px;width:84px;height:22px;border-radius:20px;background:#17191a;transform:translateX(-50%)}
+    .edge{position:absolute;inset:21px;border:1px solid currentColor;z-index:7}.edge:after{content:"";position:absolute;inset:7px;border:1px solid currentColor;opacity:.42}.phone .edge{inset:14px;border-radius:21px}.phone .edge:after{inset:6px;border-radius:15px}
+    .line{position:absolute;z-index:9;background:currentColor}.line.h{left:50%;top:50%;width:62%;height:1px;transform:translate(-50%,-50%)}.line.v{left:50%;top:50%;width:1px;height:72%;transform:translate(-50%,-50%)}
+    .code{position:absolute;z-index:10;font:600 8px/1 "Arial Narrow","Bahnschrift Condensed",sans-serif;letter-spacing:.25em;text-transform:uppercase}.tl{top:39px;left:44px}.tr{top:39px;right:44px}.bl{bottom:39px;left:44px}.br{bottom:39px;right:44px}.phone .code{font-size:5px}.phone .tl{top:43px;left:28px}.phone .tr{top:43px;right:28px}.phone .bl{bottom:27px;left:28px}.phone .br{bottom:27px;right:28px}
+    .source{position:absolute;z-index:3;object-fit:contain}.seal{position:absolute;z-index:10;display:grid;place-items:center;border:1px solid #8e2930;border-radius:50%;color:#8e2930;font:500 17px ArchiveSerif,serif}.corner{position:absolute;z-index:9;width:15px;height:15px;border-style:solid;border-color:#8e2930}.c1{left:34px;top:34px;border-width:1px 0 0 1px}.c2{right:34px;top:34px;border-width:1px 1px 0 0}.c3{left:34px;bottom:34px;border-width:0 0 1px 1px}.c4{right:34px;bottom:34px;border-width:0 1px 1px 0}
+    .caption{position:absolute;left:318px;bottom:28px;width:1000px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;border-top:1px solid rgba(24,28,28,.25);padding-top:17px}.caption b{display:block;margin-bottom:6px;font:500 14px ArchiveSerif,serif}.caption span{font-size:9px;line-height:1.6;color:#5b6462}
+
+    /* 01 — Curiosity cabinet */
+    .cabinet{background:#eff1ed;color:#252a2a}.cabinet .source{left:50%;top:50%;width:54%;height:70%;transform:translate(-50%,-50%);filter:invert(1) grayscale(1) contrast(1.45);mix-blend-mode:multiply;opacity:.82}.cabinet .index{position:absolute;z-index:8;left:50%;top:50%;width:58%;height:74%;transform:translate(-50%,-50%);border:1px solid rgba(31,37,37,.26)}.cabinet .seal{right:84px;bottom:70px;width:72px;height:72px}.cabinet.phone .source{width:79%;height:64%}.cabinet.phone .index{width:80%;height:65%}.cabinet.phone .seal{right:34px;bottom:49px;width:47px;height:47px;font-size:11px}
+
+    /* 02 — stained glass */
+    .rose{background:#edece5;color:#222827}.rose .source{inset:38px;width:calc(100% - 76px);height:calc(100% - 76px);object-fit:cover;filter:grayscale(.52) saturate(.72) brightness(1.12);opacity:.72}.rose .veil{position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,rgba(239,240,235,.94),rgba(239,240,235,.12) 32%,rgba(239,240,235,.12) 68%,rgba(239,240,235,.94)),linear-gradient(0deg,rgba(239,240,235,.95),transparent 30%,transparent 76%,rgba(239,240,235,.88))}.rose .title{position:absolute;z-index:9;left:50%;top:50%;text-align:center;transform:translate(-50%,-50%);font:500 52px/.92 ArchiveSerif,serif;letter-spacing:.06em}.rose .title small{display:block;margin-top:15px;font:600 7px/1 ArchiveSans,sans-serif;letter-spacing:.4em;color:#8e2930}.rose.phone .source{inset:24px;width:calc(100% - 48px);height:calc(100% - 48px);object-position:center}.rose.phone .veil{background:linear-gradient(0deg,rgba(239,240,235,.96),transparent 25%,transparent 78%,rgba(239,240,235,.9))}.rose.phone .title{font-size:31px;width:90%}
+
+    /* 03 — Tape evidence */
+    .tape{background:#f2f2ee;color:#202626}.tape .eleven{position:absolute;z-index:2;left:50%;top:47%;font:500 245px/.7 ArchiveSerif,serif;letter-spacing:.08em;color:rgba(32,38,38,.05);transform:translate(-50%,-50%)}.tape .source{left:50%;top:50%;width:48%;height:58%;transform:translate(-50%,-50%);filter:invert(1) grayscale(1) contrast(1.35);mix-blend-mode:multiply}.tape .wave{position:absolute;z-index:8;left:12%;right:12%;top:50%;height:38px;background:repeating-linear-gradient(90deg,transparent 0 8px,#8e2930 8px 9px);clip-path:polygon(0 49%,3% 44%,6% 58%,9% 39%,12% 64%,15% 46%,18% 52%,21% 31%,24% 67%,27% 50%,30% 45%,33% 60%,36% 35%,39% 55%,42% 47%,45% 63%,48% 30%,51% 68%,54% 43%,57% 56%,60% 38%,63% 61%,66% 47%,69% 53%,72% 33%,75% 66%,78% 45%,81% 57%,84% 41%,87% 59%,90% 47%,93% 54%,96% 43%,100% 50%,100% 53%,0 53%);opacity:.75}.tape.phone .eleven{font-size:108px}.tape.phone .source{width:88%;height:55%}.tape.phone .wave{left:10%;right:10%;top:52%}
+
+    /* 04 — North / South */
+    .axis{background:#edf0ed;color:#222a2b}.axis .source{left:50%;top:50%;width:64%;height:82%;transform:translate(-50%,-50%);filter:invert(1) grayscale(1) contrast(1.28);mix-blend-mode:multiply;opacity:.84}.axis .rings{position:absolute;z-index:8;left:50%;top:50%;width:380px;height:380px;border:1px solid rgba(142,41,48,.72);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 12px #edf0ed,0 0 0 13px rgba(34,42,43,.27)}.axis .rings:after{content:"";position:absolute;inset:54px;border:1px solid rgba(34,42,43,.35);border-radius:50%}.axis .ns{position:absolute;z-index:10;left:50%;font:500 28px ArchiveSerif,serif;color:#8e2930;transform:translateX(-50%)}.axis .n{top:54px}.axis .s{bottom:54px}.axis.phone .source{width:94%;height:78%}.axis.phone .rings{width:205px;height:205px;box-shadow:0 0 0 7px #edf0ed,0 0 0 8px rgba(34,42,43,.27)}.axis.phone .rings:after{inset:29px}.axis.phone .ns{font-size:18px}.axis.phone .n{top:57px}.axis.phone .s{bottom:38px}
+
+    /* 05 — Night seal */
+    .night{background:#15191b;color:#ecece4}.night .source{inset:34px;width:calc(100% - 68px);height:calc(100% - 68px);object-fit:contain;opacity:.8;filter:saturate(.65) contrast(.98) brightness(1.12)}.night .edge{border-color:#e8e8df}.night .edge:after{border-color:#934046}.night .halo{position:absolute;z-index:7;left:50%;top:50%;width:350px;height:350px;border:1px solid rgba(238,238,229,.55);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 80px rgba(118,148,165,.14)}.night .seal{left:50%;top:50%;width:94px;height:94px;background:rgba(18,22,24,.87);border-color:#a84b50;color:#eee;transform:translate(-50%,-50%);font-size:13px;letter-spacing:.15em}.night.phone .source{inset:22px;width:calc(100% - 44px);height:calc(100% - 44px);object-fit:cover;object-position:center}.night.phone .halo{width:205px;height:205px}.night.phone .seal{width:65px;height:65px;font-size:9px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="sheet" data-design="01">
+      <header class="top"><div><p class="eyebrow">Question Card Back / Material Study 01</p><h1>The Cabinet Index / 奇物索引</h1></div><div class="tags"><span class="tag">The White Archive</span><span class="tag">Hawkins evidence</span><span class="tag">Tarot symmetry</span></div></header>
+      <div class="stage"><div class="intro"><div class="number">01</div><h2>把“小物件”变成档案目录</h2><p>最像冷白方案的主卡背。道具不再是贴纸，而是一张被编目、盖章、封存的霍金斯证物图。</p><div class="palette"><i style="--c:#eff1ed"></i><i style="--c:#252a2a"></i><i style="--c:#8e2930"></i><i style="--c:#aaa28d"></i></div></div><span class="micro desktop-label">Public screen / landscape card</span><span class="micro mobile-label">Handheld / portrait card</span>
+        <div class="card wide cabinet"><i class="edge"></i><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><img class="source" src="../assets/references/card-backs/curiosity-cabinet.png"><i class="index"></i><span class="code tl">HAWKINS · COLLECTION 011</span><span class="code tr">OBJECT INDEX / 1983</span><span class="code bl">Property of H.N.L.</span><span class="code br">DO NOT REMOVE</span><i class="seal">HNL</i></div>
+        <div class="card phone cabinet"><i class="edge"></i><img class="source" src="../assets/references/card-backs/curiosity-cabinet.png"><i class="index"></i><span class="code tl">OBJECT INDEX</span><span class="code bl">HNL / 1983</span><i class="seal">011</i></div>
+        <div class="caption"><div><b>构图</b><span>中心柜格＋双线边框，四周只留档案编号。</span></div><div><b>质感</b><span>冷白棉纸、炭黑蚀刻、暗红馆藏章。</span></div><div><b>适用</b><span>通用问题卡背；识别最稳，和全站最统一。</span></div></div>
+      </div>
+    </section>
+
+    <section class="sheet" data-design="02">
+      <header class="top"><div><p class="eyebrow">Question Card Back / Material Study 02</p><h1>The Listening Window / 倾听之窗</h1></div><div class="tags"><span class="tag">Cold stained glass</span><span class="tag">Muted original colour</span><span class="tag">Ceremonial</span></div></header>
+      <div class="stage"><div class="intro"><div class="number">02</div><h2>把彩窗变成“门”的仪式感</h2><p>保留原素材的玫瑰、拱门与玻璃纹理，但降饱和并覆盖冷白薄雾，让它像实验室收藏的异常窗片。</p><div class="palette"><i style="--c:#edece5"></i><i style="--c:#842d32"></i><i style="--c:#3f7375"></i><i style="--c:#b38b49"></i></div></div><span class="micro desktop-label">Public screen / landscape card</span><span class="micro mobile-label">Handheld / portrait card</span>
+        <div class="card wide rose"><img class="source" src="../assets/references/card-backs/stained-glass.png"><i class="veil"></i><i class="edge"></i><span class="code tl">SPECIMEN WINDOW / 011</span><span class="code tr">LIGHT TRANSMISSION: UNKNOWN</span><div class="title">THE GATE<small>IS LISTENING</small></div></div>
+        <div class="card phone rose"><img class="source" src="../assets/references/card-backs/stained-glass.png"><i class="veil"></i><i class="edge"></i><span class="code tl">WINDOW / 011</span><div class="title">THE GATE<small>IS LISTENING</small></div></div>
+        <div class="caption"><div><b>构图</b><span>彩窗居中，标题悬浮在玻璃前，冷白从四周侵入。</span></div><div><b>质感</b><span>旧教堂玻璃被实验室重新编号，优雅中有异样。</span></div><div><b>适用</b><span>关系、秘密、命运类问题；仪式感最强。</span></div></div>
+      </div>
+    </section>
+
+    <section class="sheet" data-design="03">
+      <header class="top"><div><p class="eyebrow">Question Card Back / Material Study 03</p><h1>Recorded Evidence 011 / 录音证物</h1></div><div class="tags"><span class="tag">Cassette evidence</span><span class="tag">Signal trace</span><span class="tag">Minimal</span></div></header>
+      <div class="stage"><div class="intro"><div class="number">03</div><h2>最克制的标志性卡背</h2><p>011 与磁带只作为一件“关键证物”。用一道暗红信号波切开冷白纸面，保留怪奇物语的记忆点。</p><div class="palette"><i style="--c:#f2f2ee"></i><i style="--c:#202626"></i><i style="--c:#8e2930"></i><i style="--c:#cbc9c0"></i></div></div><span class="micro desktop-label">Public screen / landscape card</span><span class="micro mobile-label">Handheld / portrait card</span>
+        <div class="card wide tape"><i class="edge"></i><div class="eleven">011</div><img class="source" src="../assets/references/card-backs/tape-011.png"><i class="wave"></i><span class="code tl">RECORDED EVIDENCE</span><span class="code tr">TAPE NO. 011 / SIDE B</span><span class="code bl">SHOULD I STAY OR SHOULD I GO</span><span class="code br">HNL · 06 NOV 1983</span></div>
+        <div class="card phone tape"><i class="edge"></i><div class="eleven">011</div><img class="source" src="../assets/references/card-backs/tape-011.png"><i class="wave"></i><span class="code tl">TAPE / 011</span><span class="code bl">SIDE B · 1983</span></div>
+        <div class="caption"><div><b>构图</b><span>超大浅浮印 011、居中磁带、横向信号波。</span></div><div><b>质感</b><span>实验记录纸与复印机墨粉感，最简洁现代。</span></div><div><b>适用</b><span>真心话、回忆、音乐类问题；手机端识别最好。</span></div></div>
+      </div>
+    </section>
+
+    <section class="sheet" data-design="04">
+      <header class="top"><div><p class="eyebrow">Question Card Back / Material Study 04</p><h1>The North–South Dossier / 南北档案</h1></div><div class="tags"><span class="tag">Two worlds</span><span class="tag">Compass geometry</span><span class="tag">Reversible</span></div></header>
+      <div class="stage"><div class="intro"><div class="number">04</div><h2>把正逆位变成双重世界</h2><p>素材本身已经拥有塔罗卡背需要的上下镜像。冷白化后，它像一张失效的罗盘与两界地图。</p><div class="palette"><i style="--c:#edf0ed"></i><i style="--c:#222a2b"></i><i style="--c:#8e2930"></i><i style="--c:#526974"></i></div></div><span class="micro desktop-label">Public screen / landscape card</span><span class="micro mobile-label">Handheld / portrait card</span>
+        <div class="card wide axis"><i class="edge"></i><i class="line h"></i><i class="line v"></i><img class="source" src="../assets/references/card-backs/dual-worlds-cutout.png"><i class="rings"></i><span class="ns n">N</span><span class="ns s">S</span><span class="code tl">COORDINATE DOSSIER</span><span class="code tr">RIGHT SIDE UP / UPSIDE DOWN</span></div>
+        <div class="card phone axis"><i class="edge"></i><i class="line h"></i><i class="line v"></i><img class="source" src="../assets/references/card-backs/dual-worlds-cutout.png"><i class="rings"></i><span class="ns n">N</span><span class="ns s">S</span><span class="code tl">N / S DOSSIER</span></div>
+        <div class="caption"><div><b>构图</b><span>南北轴、双圆环、上下镜像，横竖版都能成立。</span></div><div><b>质感</b><span>地图测绘线＋实验室图纸，塔罗感最自然。</span></div><div><b>适用</b><span>选择、阵营、两难问题；推荐作为高级主方案。</span></div></div>
+      </div>
+    </section>
+
+    <section class="sheet" data-design="05">
+      <header class="top"><div><p class="eyebrow">Question Card Back / Material Study 05</p><h1>Midnight Archive Seal / 午夜封印</h1></div><div class="tags"><span class="tag">Dark special card</span><span class="tag">Cold-white compatible</span><span class="tag">High risk</span></div></header>
+      <div class="stage"><div class="intro"><div class="number">05</div><h2>冷白系统里的黑色稀有卡</h2><p>不把全界面变暗，只让高风险或终局问题使用深色封印。翻开前，它像一份不能被公开的午夜档案。</p><div class="palette"><i style="--c:#15191b"></i><i style="--c:#ecece4"></i><i style="--c:#934046"></i><i style="--c:#344653"></i></div></div><span class="micro desktop-label">Public screen / landscape card</span><span class="micro mobile-label">Handheld / portrait card</span>
+        <div class="card wide night"><img class="source" src="../assets/references/card-backs/dual-worlds-poster.png"><i class="edge"></i><i class="halo"></i><i class="seal">SEALED</i><span class="code tl">MIDNIGHT ARCHIVE</span><span class="code tr">CLEARANCE / BLACK</span><span class="code bl">DO NOT OPEN ALONE</span><span class="code br">HNL · RESTRICTED</span></div>
+        <div class="card phone night"><img class="source" src="../assets/references/card-backs/dual-worlds-poster.png"><i class="edge"></i><i class="halo"></i><i class="seal">SEALED</i><span class="code tl">MIDNIGHT</span><span class="code bl">RESTRICTED</span></div>
+        <div class="caption"><div><b>构图</b><span>原始双世界海报＋圆形封条，避免添加多余符号。</span></div><div><b>质感</b><span>蓝黑夜纸、象牙线框、氧化暗红封印。</span></div><div><b>适用</b><span>终局、惩罚、高风险问题；作为稀有卡而非默认。</span></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

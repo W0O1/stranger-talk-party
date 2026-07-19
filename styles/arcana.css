@@ -1,0 +1,1345 @@
+:root {
+  --arcana-void: #090a0b;
+  --arcana-charcoal: #141516;
+  --arcana-bone: #ded6c5;
+  --arcana-bone-soft: #c7beab;
+  --arcana-silver: #8e938d;
+  --arcana-blood: #8f2529;
+  --arcana-line: rgba(222, 214, 197, .34);
+  --arcana-ease-out: cubic-bezier(.23, 1, .32, 1);
+  --arcana-ease-move: cubic-bezier(.77, 0, .175, 1);
+}
+
+.session-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.session-mode {
+  position: relative;
+  padding: 12px 14px 11px 46px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  opacity: .46;
+  transition: transform 140ms cubic-bezier(.23, 1, .32, 1), opacity 180ms ease, background-color 180ms ease;
+}
+
+.session-mode > span {
+  position: absolute;
+  top: 14px;
+  left: 13px;
+  font: 500 7px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+
+.session-mode b,
+.session-mode small {
+  display: block;
+}
+
+.session-mode b {
+  font: 500 14px "Noto Serif SC", serif;
+}
+
+.session-mode small {
+  margin-top: 4px;
+  font: 500 7px "DM Mono", monospace;
+  letter-spacing: .07em;
+  opacity: .64;
+}
+
+.session-mode.is-active {
+  opacity: 1;
+}
+
+.session-mode:active {
+  transform: scale(.98);
+  transition-duration: 70ms;
+}
+
+html[data-art-direction="arcana"] body {
+  background: var(--arcana-void);
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .app-grain {
+  opacity: .1;
+  mix-blend-mode: soft-light;
+}
+
+html[data-art-direction="arcana"] .global-bar {
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .wordmark {
+  color: currentColor;
+  letter-spacing: .32em;
+}
+
+html[data-art-direction="arcana"] .circle-control {
+  border-color: rgba(222, 214, 197, .24);
+  background: rgba(9, 10, 11, .38);
+  color: var(--arcana-bone);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  backdrop-filter: blur(18px) saturate(85%);
+}
+
+html[data-art-direction="arcana"] .eyebrow {
+  color: var(--arcana-blood);
+}
+
+html[data-art-direction="arcana"] .eyebrow::before {
+  background: currentColor;
+}
+
+/* ENTRY — one sealed card awaiting the first reading. */
+html[data-art-direction="arcana"] .entry-screen {
+  background:
+    radial-gradient(circle at 74% 49%, rgba(143, 37, 41, .15), transparent 28%),
+    linear-gradient(120deg, #0d0e0f, #08090a);
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .entry-screen::before {
+  content: "XI";
+  position: absolute;
+  left: 42%;
+  top: 50%;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(222, 214, 197, .055);
+  font: 500 42vw/1 "Playfair Display", serif;
+  letter-spacing: -.12em;
+  pointer-events: none;
+}
+
+html[data-art-direction="arcana"] .entry-screen::after {
+  content: "HAWKINS · 1983 · SIGNAL RESTORED";
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  color: rgba(222, 214, 197, .34);
+  font: 500 6px "DM Mono", monospace;
+  letter-spacing: .22em;
+  white-space: nowrap;
+}
+
+html[data-art-direction="arcana"] .entry-screen .scene-entry {
+  inset: 6vh 6vw 6vh auto;
+  width: min(35vw, 520px);
+  overflow: hidden;
+  border: 1px solid var(--arcana-line);
+  background-position: center;
+  background-size: cover;
+  clip-path: polygon(7% 0, 93% 0, 100% 5%, 100% 95%, 93% 100%, 7% 100%, 0 95%, 0 5%);
+  box-shadow: 0 34px 100px rgba(0, 0, 0, .44);
+  filter: saturate(.52) contrast(1.08);
+  transform: none;
+}
+
+html[data-art-direction="arcana"] .entry-screen .scene-entry::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  z-index: 2;
+  border: 1px solid rgba(222, 214, 197, .42);
+  clip-path: polygon(6% 0, 94% 0, 100% 5%, 100% 95%, 94% 100%, 6% 100%, 0 95%, 0 5%);
+  pointer-events: none;
+}
+
+html[data-art-direction="arcana"] .entry-screen .scene-entry::after {
+  background:
+    radial-gradient(circle at 50% 58%, transparent 0 31%, rgba(7, 8, 9, .12) 60%),
+    linear-gradient(180deg, rgba(7, 8, 9, .08), transparent 46%, rgba(7, 8, 9, .72));
+}
+
+html[data-art-direction="arcana"] .entry-copy {
+  left: clamp(34px, 6vw, 108px);
+  top: 50%;
+  bottom: auto;
+  width: min(46vw, 670px);
+  transform: translateY(-49%);
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .entry-copy .brand-kicker {
+  margin: 14px 0 4px;
+  color: var(--arcana-silver);
+  font-size: 8px;
+}
+
+html[data-art-direction="arcana"] .entry-copy h1 {
+  margin: 12px 0 18px;
+  color: var(--arcana-bone);
+  font-size: clamp(54px, 6.7vw, 104px);
+  line-height: .84;
+  letter-spacing: -.065em;
+}
+
+html[data-art-direction="arcana"] .entry-copy .body-copy {
+  display: block;
+  max-width: 34rem;
+  margin: 16px 0 19px;
+  color: rgba(222, 214, 197, .58);
+}
+
+html[data-art-direction="arcana"] .session-modes {
+  width: min(500px, 100%);
+  margin-bottom: 14px;
+}
+
+html[data-art-direction="arcana"] .session-mode {
+  min-height: 66px;
+  border-color: rgba(222, 214, 197, .22);
+  border-radius: 0;
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .session-mode::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(222, 214, 197, .08);
+  pointer-events: none;
+}
+
+html[data-art-direction="arcana"] .session-mode.is-active {
+  border-color: rgba(222, 214, 197, .64);
+  background: rgba(222, 214, 197, .07);
+  box-shadow: inset 3px 0 0 var(--arcana-blood);
+}
+
+html[data-art-direction="arcana"] .story-action {
+  min-height: 54px;
+  padding: 5px 18px 5px 5px;
+  border: 1px solid rgba(222, 214, 197, .7);
+  border-radius: 999px;
+  background: var(--arcana-bone);
+  color: var(--arcana-void);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .22);
+  backdrop-filter: none;
+}
+
+html[data-art-direction="arcana"] .story-action > span {
+  border-color: var(--arcana-void);
+  background: var(--arcana-void);
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .entry-screen .story-action:focus-visible {
+  outline: none;
+}
+
+html[data-art-direction="arcana"] .entry-screen .story-action:focus-visible > span {
+  box-shadow: 0 0 0 2px rgba(222, 214, 197, .5);
+}
+
+/* RULES — three house rules from the Hawkins archive. */
+html[data-art-direction="arcana"] .rules-screen {
+  background: #111010;
+}
+
+html[data-art-direction="arcana"] .rules-screen .scene {
+  filter: saturate(.5) contrast(1.08);
+}
+
+html[data-art-direction="arcana"] .rules-screen .scene::after {
+  background:
+    linear-gradient(90deg, rgba(8, 9, 10, .96), rgba(8, 9, 10, .78) 48%, rgba(8, 9, 10, .28)),
+    radial-gradient(circle at 75% 50%, rgba(143, 37, 41, .15), transparent 28%);
+}
+
+html[data-art-direction="arcana"] .chapter-layout {
+  padding-left: clamp(34px, 7vw, 120px);
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .chapter-copy {
+  position: relative;
+  max-width: 680px;
+  padding: clamp(30px, 4vw, 58px);
+  border: 1px solid rgba(222, 214, 197, .26);
+  background: rgba(9, 10, 11, .44);
+  backdrop-filter: blur(18px) saturate(70%);
+  clip-path: polygon(4% 0, 96% 0, 100% 6%, 100% 94%, 96% 100%, 4% 100%, 0 94%, 0 6%);
+}
+
+html[data-art-direction="arcana"] .chapter-copy::after {
+  content: "HAWKINS ARCHIVE · HOUSE RULE";
+  position: absolute;
+  right: 22px;
+  bottom: 16px;
+  color: rgba(222, 214, 197, .28);
+  font: 500 6px "DM Mono", monospace;
+  letter-spacing: .16em;
+}
+
+html[data-art-direction="arcana"] .chapter-index,
+html[data-art-direction="arcana"] .chapter-copy .body-copy {
+  color: rgba(222, 214, 197, .6);
+}
+
+html[data-art-direction="arcana"] .chapter-copy h2 {
+  color: var(--arcana-bone);
+  font-size: clamp(62px, 9vw, 138px);
+}
+
+html[data-art-direction="arcana"] .rule-symbol {
+  color: transparent;
+  -webkit-text-stroke-color: rgba(222, 214, 197, .25);
+  opacity: .9;
+}
+
+html[data-art-direction="arcana"] .chapter-nav { color: var(--arcana-bone); }
+html[data-art-direction="arcana"] .chapter-nav i { background: rgba(222, 214, 197, .18); }
+html[data-art-direction="arcana"] .chapter-nav i.is-active { background: var(--arcana-blood); }
+
+/* PARTY — each person claims one fate card. */
+html[data-art-direction="arcana"] .party-screen {
+  background: var(--arcana-void);
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .party-screen .scene-party {
+  filter: saturate(.5) contrast(1.1);
+}
+
+html[data-art-direction="arcana"] .party-screen .scene-party::after {
+  background:
+    linear-gradient(90deg, rgba(8, 9, 10, .36), rgba(8, 9, 10, .12) 42%, rgba(8, 9, 10, .92) 72%),
+    linear-gradient(0deg, rgba(8, 9, 10, .94), transparent 42%);
+}
+
+html[data-art-direction="arcana"] .party-layout {
+  bottom: 122px;
+  width: min(62vw, 940px);
+  grid-template-columns: minmax(320px, 1fr) 260px;
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .party-copy h2 {
+  color: var(--arcana-bone);
+  font-size: clamp(46px, 5vw, 78px);
+}
+
+html[data-art-direction="arcana"] .party-copy .body-copy,
+html[data-art-direction="arcana"] .name-field {
+  color: rgba(222, 214, 197, .62);
+}
+
+html[data-art-direction="arcana"] .name-field input {
+  border-color: rgba(222, 214, 197, .32);
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .archive-photo {
+  width: min(220px, 16vw);
+  aspect-ratio: 2 / 3;
+  padding: 12px 12px 42px;
+  border: 1px solid rgba(222, 214, 197, .42);
+  background: #cfc5b3;
+  clip-path: polygon(7% 0, 93% 0, 100% 5%, 100% 95%, 93% 100%, 7% 100%, 0 95%, 0 5%);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, .48);
+  transform: rotate(0);
+}
+
+html[data-art-direction="arcana"] .archive-photo::before {
+  content: "THE WITNESS";
+  position: absolute;
+  left: 50%;
+  bottom: 17px;
+  transform: translateX(-50%);
+  color: var(--arcana-void);
+  font: 500 7px "DM Mono", monospace;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+
+html[data-art-direction="arcana"] .archive-photo img {
+  border: 1px solid rgba(9, 10, 11, .38);
+  filter: grayscale(.72) sepia(.12) contrast(1.1);
+}
+
+html[data-art-direction="arcana"] .archive-photo figcaption {
+  top: 17px;
+  bottom: auto;
+  background: var(--arcana-bone);
+  color: var(--arcana-void);
+}
+
+html[data-art-direction="arcana"] .featured-character h3 { color: var(--arcana-bone); }
+
+html[data-art-direction="arcana"] .character-rail-wrap {
+  bottom: 18px;
+  border-color: rgba(222, 214, 197, .18);
+  border-radius: 0;
+  background: rgba(7, 8, 9, .74);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .38);
+  backdrop-filter: blur(22px) saturate(70%);
+}
+
+html[data-art-direction="arcana"] .character-thumb {
+  height: 72px;
+  border-radius: 0;
+  clip-path: polygon(8% 0, 92% 0, 100% 7%, 100% 93%, 92% 100%, 8% 100%, 0 93%, 0 7%);
+  filter: grayscale(1) contrast(1.08);
+}
+
+html[data-art-direction="arcana"] .character-thumb.is-active {
+  height: 84px;
+  box-shadow: 0 0 0 1px var(--arcana-bone), 0 16px 36px rgba(0, 0, 0, .44);
+  filter: grayscale(.25) contrast(1.08);
+  transform: translateY(-5px);
+}
+
+html[data-art-direction="arcana"] .quiet-action {
+  border-color: rgba(222, 214, 197, .3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .quiet-action.is-primary {
+  border-color: var(--arcana-blood);
+  background: var(--arcana-blood);
+}
+
+/* GAME — a three-card spread, with the center card physically revealed. */
+html[data-art-direction="arcana"] .game-screen {
+  background: #090909;
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .game-screen .scene-game {
+  filter: saturate(.46) contrast(1.12);
+}
+
+html[data-art-direction="arcana"] .game-screen .scene-game::after {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(12, 8, 8, .3), rgba(7, 7, 8, .9) 76%),
+    linear-gradient(90deg, rgba(7, 7, 8, .86), transparent 36%, transparent 64%, rgba(7, 7, 8, .86));
+}
+
+html[data-art-direction="arcana"] .card-stage::before,
+html[data-art-direction="arcana"] .card-stage::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: min(270px, 28%);
+  aspect-ratio: 2 / 3;
+  border: 1px solid rgba(222, 214, 197, .18);
+  background:
+    radial-gradient(circle, transparent 0 19%, rgba(222, 214, 197, .08) 19.5% 20%, transparent 20.5%),
+    #101112;
+  background-size: 46px 46px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .34);
+  pointer-events: none;
+}
+
+html[data-art-direction="arcana"] .card-stage::before {
+  left: 1%;
+  transform: translateY(-50%) rotate(-7deg);
+}
+
+html[data-art-direction="arcana"] .card-stage::after {
+  right: 1%;
+  transform: translateY(-50%) rotate(7deg);
+}
+
+html[data-art-direction="arcana"] .story-card {
+  z-index: 2;
+  width: min(390px, 72%);
+  aspect-ratio: 2 / 3;
+  max-height: 70dvh;
+  transition: transform 620ms var(--arcana-ease-move);
+}
+
+html[data-art-direction="arcana"] .card-back,
+html[data-art-direction="arcana"] .card-front {
+  border: 1px solid rgba(222, 214, 197, .58);
+  border-radius: 0;
+  clip-path: polygon(6% 0, 94% 0, 100% 4%, 100% 96%, 94% 100%, 6% 100%, 0 96%, 0 4%);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .55);
+}
+
+html[data-art-direction="arcana"] .card-back {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 18%, rgba(222, 214, 197, .12) 18.4% 18.8%, transparent 19.2%),
+    radial-gradient(circle at 50% 50%, transparent 0 32%, rgba(143, 37, 41, .28) 32.4% 32.8%, transparent 33.2%),
+    #101112;
+}
+
+html[data-art-direction="arcana"] .card-back::before {
+  content: "";
+  position: absolute;
+  inset: 23px;
+  border: 1px solid rgba(222, 214, 197, .22);
+  clip-path: polygon(5% 0, 95% 0, 100% 4%, 100% 96%, 95% 100%, 5% 100%, 0 96%, 0 4%);
+}
+
+html[data-art-direction="arcana"] .card-back::after {
+  inset: 12px;
+  border-color: rgba(222, 214, 197, .48);
+}
+
+html[data-art-direction="arcana"] .card-back span {
+  color: var(--arcana-bone);
+  -webkit-text-stroke: 0;
+  font-size: clamp(72px, 8vw, 118px);
+}
+
+html[data-art-direction="arcana"] .card-back span::before {
+  content: "HAWKINS LAB";
+  display: block;
+  margin-bottom: 12px;
+  font: 500 7px "DM Mono", monospace;
+  letter-spacing: .26em;
+}
+
+html[data-art-direction="arcana"] .card-front {
+  padding: clamp(32px, 3vw, 44px);
+  background:
+    linear-gradient(90deg, transparent 49.8%, rgba(12, 13, 14, .055) 50%, transparent 50.2%),
+    linear-gradient(145deg, #e5dece, #cfc5b2);
+  color: #161718;
+}
+
+html[data-art-direction="arcana"] .card-front::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(22, 23, 24, .24);
+  clip-path: polygon(5% 0, 95% 0, 100% 4%, 100% 96%, 95% 100%, 5% 100%, 0 96%, 0 4%);
+  pointer-events: none;
+}
+
+html[data-art-direction="arcana"] .card-type {
+  color: var(--arcana-blood);
+}
+
+html[data-art-direction="arcana"] .card-front h2 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(23px, 2.5vw, 36px);
+}
+
+html[data-art-direction="arcana"] .story-card[data-signal="distorted"] .card-front {
+  box-shadow: inset 0 0 0 5px rgba(143, 37, 41, .16), 0 34px 90px rgba(0, 0, 0, .55);
+}
+
+html[data-art-direction="arcana"] .story-card[data-signal="distorted"] .card-type {
+  color: #6f161b;
+}
+
+html[data-art-direction="arcana"] .card-options button {
+  border: 1px solid rgba(22, 23, 24, .22);
+  border-radius: 0;
+  background: transparent;
+}
+
+html[data-art-direction="arcana"] .stage-heading,
+html[data-art-direction="arcana"] .room-cue,
+html[data-art-direction="arcana"] .player-id span,
+html[data-art-direction="arcana"] .trace-copy,
+html[data-art-direction="arcana"] .text-control {
+  color: rgba(222, 214, 197, .54);
+}
+
+html[data-art-direction="arcana"] .player-id img {
+  border-radius: 50%;
+  border-color: var(--arcana-bone-soft);
+  filter: grayscale(.7);
+}
+
+html[data-art-direction="arcana"] .story-action.next-card {
+  z-index: 5;
+  background: var(--arcana-bone);
+  color: var(--arcana-void);
+}
+
+/* REPORT — the spread closes back into darkness. */
+html[data-art-direction="arcana"] .report-screen {
+  background: var(--arcana-void);
+}
+
+html[data-art-direction="arcana"] .report-screen .scene-report {
+  filter: grayscale(.7) contrast(1.06);
+  opacity: .45;
+}
+
+html[data-art-direction="arcana"] .report-screen .scene-report::after {
+  background: linear-gradient(90deg, rgba(8, 9, 10, .96), rgba(8, 9, 10, .72) 52%, rgba(8, 9, 10, .2));
+}
+
+html[data-art-direction="arcana"] .report-copy,
+html[data-art-direction="arcana"] .report-copy h2,
+html[data-art-direction="arcana"] .report-stats strong {
+  color: var(--arcana-bone);
+}
+
+html[data-art-direction="arcana"] .report-copy .body-copy,
+html[data-art-direction="arcana"] .report-stats span {
+  color: rgba(222, 214, 197, .58);
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  html[data-art-direction="arcana"] .global-bar {
+    top: max(12px, env(safe-area-inset-top));
+    color: var(--arcana-bone);
+  }
+
+  html[data-art-direction="arcana"] .global-actions {
+    background: rgba(9, 10, 11, .56);
+    border-color: rgba(222, 214, 197, .16);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen {
+    background: var(--arcana-void);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen::before {
+    left: 50%;
+    top: 31%;
+    font-size: 92vw;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen::after {
+    display: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry {
+    inset: 56px 22px 48%;
+    width: auto;
+    border-radius: 0;
+    background-position: center 62%;
+    clip-path: polygon(8% 0, 92% 0, 100% 6%, 100% 94%, 92% 100%, 8% 100%, 0 94%, 0 6%);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy {
+    left: 22px;
+    right: 22px;
+    top: auto;
+    bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px));
+    width: auto;
+    transform: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .eyebrow,
+  html[data-art-direction="arcana"] .entry-copy .body-copy {
+    display: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .brand-kicker {
+    margin: 0 0 5px;
+    font-size: 7px;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy h1 {
+    margin: 0 0 9px;
+    font-size: clamp(34px, 9.4vw, 40px);
+    line-height: .9;
+  }
+
+  html[data-art-direction="arcana"] .session-modes {
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+
+  html[data-art-direction="arcana"] .session-mode {
+    min-height: 52px;
+    padding-top: 8px;
+    padding-bottom: 7px;
+  }
+
+  html[data-art-direction="arcana"] .story-action {
+    min-height: 50px;
+  }
+
+  html[data-art-direction="arcana"] .rules-screen .scene {
+    inset: 0 0 52%;
+  }
+
+  html[data-art-direction="arcana"] .rules-screen .scene::after {
+    background: linear-gradient(180deg, rgba(8, 9, 10, .14), rgba(8, 9, 10, .58));
+  }
+
+  html[data-art-direction="arcana"] .chapter-layout {
+    inset: 43% 0 0;
+    padding: 34px 22px 96px;
+    border-radius: 0;
+    background: var(--arcana-void);
+    color: var(--arcana-bone);
+  }
+
+  html[data-art-direction="arcana"] .chapter-copy {
+    padding: 20px;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  html[data-art-direction="arcana"] .chapter-copy h2 {
+    font-size: clamp(48px, 14vw, 60px);
+  }
+
+  html[data-art-direction="arcana"] .rule-symbol {
+    top: 18px;
+    font-size: 34vw;
+  }
+
+  html[data-art-direction="arcana"] .chapter-nav button:last-child {
+    background: var(--arcana-bone);
+    color: var(--arcana-void);
+  }
+
+  html[data-art-direction="arcana"] .party-layout {
+    bottom: 240px;
+    width: auto;
+    padding-top: max(82px, calc(env(safe-area-inset-top) + 66px));
+  }
+
+  html[data-art-direction="arcana"] .party-copy h2 {
+    font-size: clamp(31px, 8.8vw, 38px);
+  }
+
+  html[data-art-direction="arcana"] .party-copy .body-copy {
+    display: none;
+  }
+
+  html[data-art-direction="arcana"] .archive-photo {
+    width: 100px;
+    padding: 7px 7px 25px;
+  }
+
+  html[data-art-direction="arcana"] .archive-photo::before {
+    bottom: 9px;
+    font-size: 5px;
+  }
+
+  html[data-art-direction="arcana"] .character-rail-wrap {
+    bottom: 0;
+    border-radius: 24px 24px 0 0;
+    background: rgba(8, 9, 10, .88);
+  }
+
+  html[data-art-direction="arcana"] .character-thumb {
+    height: 58px;
+  }
+
+  html[data-art-direction="arcana"] .character-thumb.is-active {
+    height: 64px;
+  }
+
+  html[data-art-direction="arcana"] .quiet-action {
+    border-radius: 999px;
+  }
+
+  html[data-art-direction="arcana"] .game-layout {
+    padding: 0;
+  }
+
+  html[data-art-direction="arcana"] .card-stage {
+    inset: 128px 0 72px;
+  }
+
+  html[data-art-direction="arcana"] .card-stage::before,
+  html[data-art-direction="arcana"] .card-stage::after {
+    width: 42vw;
+    opacity: .28;
+  }
+
+  html[data-art-direction="arcana"] .card-stage::before { left: -25%; }
+  html[data-art-direction="arcana"] .card-stage::after { right: -25%; }
+
+  html[data-art-direction="arcana"] .story-card {
+    width: min(310px, 79vw);
+    max-height: 59dvh;
+  }
+
+  html[data-art-direction="arcana"] .card-front {
+    padding: 28px;
+  }
+
+  html[data-art-direction="arcana"] .story-action.next-card {
+    background: var(--arcana-bone);
+    color: var(--arcana-void);
+  }
+
+  html[data-art-direction="arcana"] .story-action.next-card > span {
+    background: var(--arcana-void);
+    color: var(--arcana-bone);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-art-direction="arcana"] .story-card {
+    transition-duration: 1ms;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-art-direction="arcana"] .chapter-copy,
+  html[data-art-direction="arcana"] .character-rail-wrap,
+  html[data-art-direction="arcana"] .global-actions {
+    background: var(--arcana-void);
+    backdrop-filter: none;
+  }
+}
+
+/* Entry artwork correction — preserve the complete ensemble and dissolve it into the reading area. */
+@media (min-width: 901px) {
+  html[data-art-direction="arcana"] .entry-screen .scene-entry {
+    inset: 0;
+    z-index: 0;
+    width: auto;
+    border: 0;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: #d9dfe0;
+    clip-path: none;
+    box-shadow: none;
+    filter: saturate(.54) contrast(1.04);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::before {
+    inset: 22px;
+    z-index: 2;
+    border: 1px solid rgba(222, 214, 197, .16);
+    clip-path: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::after {
+    background:
+      linear-gradient(90deg,
+        rgba(7, 8, 9, .98) 0%,
+        rgba(7, 8, 9, .94) 20%,
+        rgba(7, 8, 9, .78) 36%,
+        rgba(7, 8, 9, .44) 52%,
+        rgba(7, 8, 9, .12) 70%,
+        rgba(7, 8, 9, .02) 100%),
+      linear-gradient(0deg, rgba(7, 8, 9, .58), transparent 42%);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy {
+    width: min(45vw, 650px);
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  html[data-art-direction="arcana"] .entry-screen .scene-entry {
+    inset: 0;
+    width: auto;
+    border: 0;
+    background-position: center top;
+    background-size: 110% auto;
+    background-repeat: no-repeat;
+    background-color: var(--arcana-void);
+    clip-path: none;
+    box-shadow: none;
+    mask-image: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::before {
+    inset: 14px;
+    border-color: rgba(222, 214, 197, .14);
+    clip-path: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::after {
+    background: linear-gradient(180deg, rgba(7, 8, 9, .02), transparent 50%, rgba(7, 8, 9, .7) 69%, var(--arcana-void) 84%);
+  }
+}
+
+/* Mobile entry composition — title in the open sky, ensemble at center, controls reduced to a light dock. */
+@media (max-width: 900px) and (orientation: portrait) {
+  html[data-art-direction="arcana"] body[data-current-screen="entry"] .wordmark {
+    color: rgba(20, 24, 25, .72);
+    text-shadow: 0 1px 12px rgba(255, 255, 255, .28);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen::before {
+    display: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::after {
+    background: linear-gradient(180deg,
+      transparent 0 54%,
+      rgba(7, 8, 9, .08) 62%,
+      rgba(7, 8, 9, .52) 73%,
+      rgba(7, 8, 9, .92) 82%,
+      var(--arcana-void) 91%);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy {
+    inset: 0;
+    width: auto;
+    max-width: none;
+    transform: none;
+    pointer-events: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .brand-kicker,
+  html[data-art-direction="arcana"] .entry-copy h1,
+  html[data-art-direction="arcana"] .entry-copy .session-modes,
+  html[data-art-direction="arcana"] .entry-copy .story-action {
+    position: absolute;
+    left: max(20px, env(safe-area-inset-left));
+    right: max(20px, env(safe-area-inset-right));
+    pointer-events: auto;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .brand-kicker {
+    top: max(92px, calc(env(safe-area-inset-top) + 76px));
+    margin: 0;
+    color: rgba(26, 30, 31, .62);
+    font-size: 7px;
+    line-height: 1;
+    letter-spacing: .28em;
+    text-shadow: 0 1px 12px rgba(255, 255, 255, .5);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy h1 {
+    top: max(112px, calc(env(safe-area-inset-top) + 96px));
+    max-width: 300px;
+    margin: 0;
+    color: #181b1c;
+    font-size: clamp(41px, 11.2vw, 47px);
+    font-weight: 600;
+    line-height: .87;
+    letter-spacing: -.058em;
+    text-shadow: 0 1px 18px rgba(255, 255, 255, .34);
+  }
+
+  html[data-art-direction="arcana"] .session-modes {
+    bottom: max(78px, calc(env(safe-area-inset-bottom) + 70px));
+    width: auto;
+    margin: 0;
+    padding: 4px;
+    gap: 4px;
+    border: 1px solid rgba(222, 214, 197, .16);
+    border-radius: 17px;
+    background: #111415;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .2), inset 0 1px rgba(255, 255, 255, .045);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html[data-art-direction="arcana"] .session-mode {
+    min-height: 46px;
+    padding: 0 10px 0 31px;
+    border: 0;
+    border-radius: 13px;
+    color: var(--arcana-bone);
+    opacity: .52;
+    transition: transform 140ms var(--arcana-ease-out), opacity 180ms ease, background-color 180ms ease;
+  }
+
+  html[data-art-direction="arcana"] .session-mode::after,
+  html[data-art-direction="arcana"] .session-mode small {
+    display: none;
+  }
+
+  html[data-art-direction="arcana"] .session-mode > span {
+    top: 50%;
+    left: 11px;
+    transform: translateY(-50%);
+    color: rgba(222, 214, 197, .52);
+  }
+
+  html[data-art-direction="arcana"] .session-mode b {
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  html[data-art-direction="arcana"] .session-mode.is-active {
+    border-color: transparent;
+    background: rgba(222, 214, 197, .12);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .08);
+    opacity: 1;
+  }
+
+  html[data-art-direction="arcana"] .session-mode:focus-visible {
+    outline: 1px solid rgba(222, 214, 197, .68);
+    outline-offset: -2px;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .story-action {
+    bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px));
+    width: auto;
+    min-height: 52px;
+    padding: 5px 5px 5px 18px;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    border: 0;
+    border-radius: 17px;
+    background: #ded6c5;
+    color: #111314;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .58);
+    transition: transform 140ms var(--arcana-ease-out), background-color 180ms ease;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .story-action > span {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 0;
+    background: #101213;
+    color: var(--arcana-bone);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .story-action:active {
+    transform: scale(.97);
+    transition-duration: 90ms;
+  }
+}
+
+/* Final entry hierarchy — editorial scale, full-bleed cast, and an unboxed discovery action. */
+@media (min-width: 901px) {
+  html[data-art-direction="arcana"] .entry-copy h1 {
+    font-size: clamp(60px, 7.2vw, 112px);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .story-action {
+    min-height: 46px;
+    padding: 0;
+    gap: 13px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--arcana-bone);
+    box-shadow: none;
+    letter-spacing: .12em;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .story-action > span {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(222, 214, 197, .42);
+    background: transparent;
+    color: var(--arcana-bone);
+    transition: transform 160ms var(--arcana-ease-out), border-color 180ms ease, background-color 180ms ease;
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  html[data-art-direction="arcana"] .entry-screen .scene-entry {
+    background-position: center -88px;
+    background-size: 126% auto;
+    background-color: var(--arcana-void);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::before {
+    background-image: none;
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 1;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::after {
+    background: linear-gradient(180deg,
+      transparent 0 57%,
+      rgba(7, 8, 9, .06) 65%,
+      rgba(7, 8, 9, .44) 75%,
+      rgba(7, 8, 9, .9) 86%,
+      var(--arcana-void) 94%);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy h1 {
+    top: max(108px, calc(env(safe-area-inset-top) + 92px));
+    max-width: 350px;
+    font-size: clamp(48px, 13.3vw, 55px);
+    line-height: .84;
+    letter-spacing: -.064em;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .brand-kicker {
+    top: max(86px, calc(env(safe-area-inset-top) + 70px));
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .story-action {
+    left: auto;
+    right: max(22px, env(safe-area-inset-right));
+    bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
+    width: auto;
+    min-height: 48px;
+    padding: 0;
+    gap: 13px;
+    flex-direction: row-reverse;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: rgba(222, 214, 197, .9);
+    box-shadow: none;
+    font-size: 8px;
+    letter-spacing: .17em;
+    white-space: nowrap;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .story-action > span {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    border: 1px solid rgba(222, 214, 197, .38);
+    background: transparent;
+    color: var(--arcana-bone);
+    transition: transform 150ms var(--arcana-ease-out), border-color 180ms ease, background-color 180ms ease;
+  }
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-art-direction="arcana"] .entry-screen .story-action:hover > span {
+    border-color: rgba(222, 214, 197, .78);
+    background: rgba(222, 214, 197, .1);
+    transform: translateY(-2px);
+  }
+}
+
+@media (hover: none) {
+  html[data-art-direction="arcana"] .entry-screen .story-action:hover > span {
+    transform: none;
+  }
+}
+
+/* Entry refinements — reordered mobile caption, softer tonal joins, and the requested stellar CTA. */
+@media (min-width: 901px) {
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::after {
+    background:
+      linear-gradient(90deg,
+        rgba(7, 8, 9, .9) 0%,
+        rgba(7, 8, 9, .84) 18%,
+        rgba(7, 8, 9, .69) 34%,
+        rgba(7, 8, 9, .46) 50%,
+        rgba(7, 8, 9, .23) 64%,
+        rgba(7, 8, 9, .08) 79%,
+        rgba(7, 8, 9, .02) 100%),
+      linear-gradient(0deg, rgba(7, 8, 9, .42), transparent 44%);
+  }
+}
+
+html[data-art-direction="arcana"] .entry-screen .sparkle-action {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  min-height: 46px;
+  padding: 11px 27px;
+  gap: 0;
+  border: 1px solid #d8cfbd;
+  border-radius: 8px;
+  background: #d8cfbd;
+  color: #17191a;
+  box-shadow: 0 0 0 rgba(216, 207, 189, 0);
+  font: 500 9px "DM Mono", "Noto Serif SC", monospace;
+  letter-spacing: .14em;
+  transition: transform 150ms var(--arcana-ease-out), color 220ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+html[data-art-direction="arcana"] .entry-screen .sparkle-action > .story-action-label {
+  position: relative;
+  z-index: 3;
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-art-direction="arcana"] .entry-screen .sparkle-action > .entry-star {
+  position: absolute;
+  z-index: -2;
+  display: block;
+  width: 8px;
+  height: auto;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  opacity: 0;
+  filter: drop-shadow(0 0 0 rgba(255, 253, 239, 0));
+  pointer-events: none;
+  transform: none;
+  transition: top 700ms cubic-bezier(.05, .83, .43, .96), left 700ms cubic-bezier(.05, .83, .43, .96), width 700ms cubic-bezier(.05, .83, .43, .96), opacity 180ms ease, filter 240ms ease;
+}
+
+html[data-art-direction="arcana"] .entry-screen .entry-star svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #fffdef;
+}
+
+html[data-art-direction="arcana"] .entry-screen .star-1 { top: 20%; left: 20%; width: 25px; }
+html[data-art-direction="arcana"] .entry-screen .star-2 { top: 45%; left: 45%; width: 15px; }
+html[data-art-direction="arcana"] .entry-screen .star-3 { top: 40%; left: 40%; width: 5px; }
+html[data-art-direction="arcana"] .entry-screen .star-4 { top: 20%; left: 40%; width: 8px; }
+html[data-art-direction="arcana"] .entry-screen .star-5 { top: 25%; left: 45%; width: 15px; }
+html[data-art-direction="arcana"] .entry-screen .star-6 { top: 5%; left: 50%; width: 5px; }
+
+html[data-art-direction="arcana"] .entry-screen .sparkle-action:focus-visible {
+  outline: 1px solid rgba(222, 214, 197, .72);
+  outline-offset: 4px;
+}
+
+html[data-art-direction="arcana"] .entry-screen .sparkle-action:focus-visible > span {
+  box-shadow: none;
+}
+
+html[data-art-direction="arcana"] .entry-screen .sparkle-action:active {
+  transform: scale(.97);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover {
+    border-color: #d8cfbd;
+    background: transparent;
+    color: #e4dbc9;
+    box-shadow: 0 0 25px rgba(216, 207, 189, .34);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover > .entry-star {
+    z-index: 2;
+    opacity: 1;
+    filter: drop-shadow(0 0 9px rgba(255, 253, 239, .86));
+    transform: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover > .star-1 { top: -80%; left: -30%; width: 25px; }
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover > .star-2 { top: -25%; left: 10%; width: 15px; }
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover > .star-3 { top: 55%; left: 25%; width: 5px; }
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover > .star-4 { top: 30%; left: 80%; width: 8px; }
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover > .star-5 { top: 25%; left: 115%; width: 15px; }
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover > .star-6 { top: 5%; left: 60%; width: 5px; }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  html[data-art-direction="arcana"] .entry-screen .scene-entry {
+    background-color: #1d2325;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::after {
+    background: linear-gradient(180deg,
+      transparent 0 57%,
+      rgba(12, 15, 16, .04) 65%,
+      rgba(12, 15, 16, .34) 75%,
+      rgba(22, 27, 29, .72) 86%,
+      #1d2325 94%);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .brand-kicker {
+    top: max(207px, calc(env(safe-area-inset-top) + 191px));
+    color: rgba(26, 30, 31, .58);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy h1 {
+    top: max(104px, calc(env(safe-area-inset-top) + 88px));
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .sparkle-action {
+    position: absolute;
+    left: 50%;
+    right: auto;
+    bottom: max(27px, calc(env(safe-area-inset-bottom) + 19px));
+    width: auto;
+    min-height: 46px;
+    padding: 11px 28px;
+    flex-direction: row;
+    font-size: 10px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .sparkle-action:active {
+    transform: translateX(-50%) scale(.97);
+  }
+}
+
+/* Desktop light edition — preserve the original ensemble artwork without a dark reading panel. */
+@media (min-width: 901px) {
+  html[data-art-direction="arcana"] body[data-current-screen="entry"] .global-bar,
+  html[data-art-direction="arcana"] body[data-current-screen="entry"] .wordmark,
+  html[data-art-direction="arcana"] body[data-current-screen="entry"] .signal-label {
+    color: #171a1b;
+  }
+
+  html[data-art-direction="arcana"] body[data-current-screen="entry"] .circle-control {
+    border-color: rgba(23, 26, 27, .62);
+    background: rgba(239, 241, 238, .2);
+    color: #171a1b;
+    box-shadow: none;
+  }
+
+  html[data-art-direction="arcana"] body[data-current-screen="entry"] .global-actions {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen {
+    background: #d9dfe0;
+    color: #171a1b;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry {
+    background-position: right center;
+    background-size: cover;
+    filter: saturate(.56) contrast(1.02);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .scene-entry::after {
+    background: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy,
+  html[data-art-direction="arcana"] .entry-copy h1 {
+    color: #171a1b;
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .brand-kicker {
+    color: rgba(23, 26, 27, .58);
+  }
+
+  html[data-art-direction="arcana"] .entry-copy .body-copy {
+    color: rgba(23, 26, 27, .64);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action {
+    border-color: rgba(23, 26, 27, .72);
+    background: rgba(23, 26, 27, .08);
+    color: #171a1b;
+    box-shadow: none;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .entry-star svg {
+    fill: #171a1b;
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:focus-visible {
+    outline-color: rgba(23, 26, 27, .62);
+  }
+}
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover {
+    border-color: #171a1b;
+    background: #171a1b;
+    color: #eef0eb;
+    box-shadow: 0 0 22px rgba(23, 26, 27, .18);
+  }
+
+  html[data-art-direction="arcana"] .entry-screen .sparkle-action:hover > .entry-star {
+    filter: drop-shadow(0 0 7px rgba(23, 26, 27, .32));
+  }
+}

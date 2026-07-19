@@ -1,0 +1,271 @@
+:root {
+  --silver-paper: #d7d4cc;
+  --silver-paper-soft: #e1ded6;
+  --silver-ink: #171817;
+  --silver-muted: rgba(23, 24, 23, .58);
+  --silver-blood: #75242a;
+  --silver-ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+
+html[data-art-direction="silver"] body {
+  background: var(--silver-paper);
+  color: var(--silver-ink);
+}
+
+html[data-art-direction="silver"] .app-grain {
+  opacity: .08;
+  mix-blend-mode: multiply;
+}
+
+html[data-art-direction="silver"] body[data-current-screen="entry"] .global-bar,
+html[data-art-direction="silver"] body[data-current-screen="entry"] .wordmark,
+html[data-art-direction="silver"] body[data-current-screen="entry"] .signal-label {
+  color: var(--silver-ink);
+}
+
+html[data-art-direction="silver"] body[data-current-screen="entry"] .global-actions {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-art-direction="silver"] body[data-current-screen="entry"] .circle-control {
+  border-color: rgba(23, 24, 23, .52);
+  background: rgba(225, 222, 214, .24);
+  color: var(--silver-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-art-direction="silver"] .entry-screen {
+  background: var(--silver-paper);
+  color: var(--silver-ink);
+}
+
+html[data-art-direction="silver"] .entry-screen::before,
+html[data-art-direction="silver"] .entry-screen::after {
+  display: none;
+}
+
+html[data-art-direction="silver"] .entry-screen .scene-entry {
+  inset: 0 auto 0 0;
+  width: 58%;
+  border: 0;
+  background-color: #b9b8b2;
+  background-image: url("../assets/scenes/editorial/rules-desktop.webp");
+  background-position: 58% center;
+  background-size: cover;
+  clip-path: none;
+  filter: grayscale(1) contrast(1.08);
+  transform: none;
+}
+
+html[data-art-direction="silver"] .entry-screen .scene-entry::before {
+  content: "HAWKINS · INDIANA · 1983";
+  position: absolute;
+  left: clamp(26px, 4vw, 68px);
+  bottom: 30px;
+  z-index: 3;
+  color: rgba(246, 243, 235, .82);
+  font: 600 7px "DM Mono", monospace;
+  letter-spacing: .2em;
+}
+
+html[data-art-direction="silver"] .entry-screen .scene-entry::after {
+  background: linear-gradient(90deg, transparent 68%, var(--silver-paper) 100%);
+}
+
+html[data-art-direction="silver"] .entry-copy {
+  left: auto;
+  right: clamp(50px, 6vw, 110px);
+  top: 50%;
+  bottom: auto;
+  width: min(35vw, 520px);
+  max-width: none;
+  color: var(--silver-ink);
+  transform: translateY(-44%);
+}
+
+html[data-art-direction="silver"] .entry-copy .eyebrow {
+  color: var(--silver-blood);
+}
+
+html[data-art-direction="silver"] .entry-copy .eyebrow::before {
+  background: currentColor;
+}
+
+html[data-art-direction="silver"] .entry-copy .brand-kicker {
+  margin: 18px 0 0;
+  color: var(--silver-muted);
+  font-size: 8px;
+  letter-spacing: .17em;
+}
+
+html[data-art-direction="silver"] .entry-copy h1 {
+  margin: 12px 0 22px;
+  color: var(--silver-ink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(58px, 6vw, 96px);
+  font-weight: 500;
+  line-height: .84;
+  letter-spacing: -.068em;
+}
+
+html[data-art-direction="silver"] .entry-copy .body-copy {
+  max-width: 31rem;
+  margin: 0 0 28px;
+  color: var(--silver-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+html[data-art-direction="silver"] .entry-screen .sparkle-action {
+  min-height: 48px;
+  padding: 0 0 9px;
+  gap: 15px;
+  border: 0;
+  border-bottom: 1px solid var(--silver-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--silver-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  font: 500 9px "DM Mono", "Noto Serif SC", monospace;
+  letter-spacing: .12em;
+  transition: transform 140ms var(--silver-ease-out), border-color 180ms ease;
+}
+
+html[data-art-direction="silver"] .entry-screen .sparkle-action > .story-action-label {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  transform: none;
+}
+
+html[data-art-direction="silver"] .entry-screen .sparkle-action > .silver-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 0;
+  background: var(--silver-ink);
+  color: var(--silver-paper-soft);
+  transition: transform 160ms var(--silver-ease-out), background-color 180ms ease;
+}
+
+html[data-art-direction="silver"] .entry-screen .entry-star {
+  display: none;
+}
+
+html[data-art-direction="silver"] .entry-screen .sparkle-action:active {
+  transform: scale(.97);
+  transition-duration: 80ms;
+}
+
+html[data-art-direction="silver"] .entry-screen .sparkle-action:focus-visible {
+  outline: none;
+  border-bottom-color: var(--silver-blood);
+}
+
+html[data-art-direction="silver"] .entry-screen .sparkle-action:focus-visible > .silver-arrow {
+  box-shadow: 0 0 0 2px var(--silver-paper), 0 0 0 3px var(--silver-ink);
+}
+
+html[data-art-direction="silver"] .edge-instruction {
+  color: rgba(23, 24, 23, .45);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-art-direction="silver"] .entry-screen .sparkle-action:hover {
+    border-color: var(--silver-blood);
+    background: transparent;
+    color: var(--silver-blood);
+    box-shadow: none;
+  }
+
+  html[data-art-direction="silver"] .entry-screen .sparkle-action:hover > .silver-arrow {
+    background: var(--silver-blood);
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  html[data-art-direction="silver"] .global-bar {
+    padding: max(18px, env(safe-area-inset-top)) 18px 0;
+  }
+
+  html[data-art-direction="silver"] .entry-screen .scene-entry {
+    inset: 0 0 auto;
+    width: auto;
+    height: 54%;
+    background-image: url("../assets/scenes/editorial/rules-mobile.webp");
+    background-position: center;
+    background-size: cover;
+  }
+
+  html[data-art-direction="silver"] .entry-screen .scene-entry::before {
+    display: none;
+  }
+
+  html[data-art-direction="silver"] .entry-screen .scene-entry::after {
+    background: linear-gradient(180deg, transparent 66%, var(--silver-paper) 100%);
+  }
+
+  html[data-art-direction="silver"] .entry-copy {
+    inset: 55% max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    width: auto;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    transform: none;
+  }
+
+  html[data-art-direction="silver"] .entry-copy .eyebrow {
+    font-size: 7px;
+  }
+
+  html[data-art-direction="silver"] .entry-copy .brand-kicker {
+    margin-top: 12px;
+    font-size: 6px;
+  }
+
+  html[data-art-direction="silver"] .entry-copy h1 {
+    margin: 9px 0 13px;
+    font-size: clamp(42px, 12vw, 52px);
+    line-height: .84;
+  }
+
+  html[data-art-direction="silver"] .entry-copy .body-copy {
+    display: block;
+    margin: 0;
+    max-width: 22rem;
+    font-size: 10px;
+    line-height: 1.75;
+  }
+
+  html[data-art-direction="silver"] .entry-copy .sparkle-action {
+    position: static;
+    width: 100%;
+    margin-top: auto;
+    padding-bottom: 7px;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  html[data-art-direction="silver"] .entry-screen .sparkle-action > .silver-arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-art-direction="silver"] .entry-screen .sparkle-action,
+  html[data-art-direction="silver"] .entry-screen .sparkle-action > .silver-arrow {
+    transition: none;
+  }
+}

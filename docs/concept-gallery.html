@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stranger Talk — Five Visual Directions</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #090a0b; }
+    body { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .board {
+      position: relative;
+      width: 1600px;
+      height: 1000px;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--board);
+      isolation: isolate;
+    }
+    .board::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      opacity: .16;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .sheet-head {
+      position: absolute;
+      top: 42px;
+      left: 58px;
+      right: 58px;
+      z-index: 4;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .concept-no, .micro, .sheet-meta, .brand, .utility, .eyebrow, .specs, .mobile-brand {
+      font-family: "Arial Narrow", "Bahnschrift Condensed", "Segoe UI", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+    }
+    .concept-no { margin: 0 0 10px; font-size: 10px; opacity: .62; }
+    .sheet-head h1 { margin: 0; font: 500 33px/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .sheet-meta { display: flex; gap: 28px; padding-top: 5px; font-size: 9px; opacity: .68; }
+    .swatches { display: flex; gap: 7px; }
+    .swatches i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid currentColor; background: var(--swatch); }
+    .desktop {
+      position: absolute;
+      left: 58px;
+      top: 142px;
+      z-index: 2;
+      width: 1120px;
+      height: 720px;
+      overflow: hidden;
+      border: 1px solid var(--frame);
+      background: var(--surface);
+      box-shadow: 0 30px 90px rgba(0,0,0,.18);
+    }
+    .desktop::after, .mobile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      background: linear-gradient(115deg, rgba(255,255,255,.07), transparent 32%, transparent 70%, rgba(255,255,255,.025));
+    }
+    .brand { position: absolute; top: 28px; left: 32px; z-index: 5; font-size: 9px; font-weight: 700; }
+    .utility { position: absolute; top: 23px; right: 26px; z-index: 5; display: flex; align-items: center; gap: 8px; font-size: 7px; }
+    .utility i { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid currentColor; border-radius: 50%; font-style: normal; letter-spacing: 0; }
+    .hero-copy { position: absolute; z-index: 4; }
+    .eyebrow { margin: 0 0 17px; font-size: 8px; font-weight: 600; }
+    .hero-copy h2 { margin: 0; font-weight: 500; letter-spacing: -.065em; }
+    .hero-copy p:not(.eyebrow) { margin: 22px 0; max-width: 440px; font-size: 13px; line-height: 1.9; opacity: .64; }
+    .cta { display: inline-flex; align-items: center; gap: 16px; min-height: 52px; padding: 5px 7px 5px 21px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 500 10px/1 "Segoe UI", sans-serif; letter-spacing: .12em; }
+    .cta b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: currentColor; }
+    .cta b::after { content: "↗"; color: var(--button-arrow, white); font-weight: 400; }
+    .mobile {
+      position: absolute;
+      top: 188px;
+      right: 70px;
+      z-index: 4;
+      width: 282px;
+      height: 620px;
+      overflow: hidden;
+      border: 1px solid var(--frame);
+      border-radius: 31px;
+      background: var(--surface);
+      box-shadow: 0 30px 90px rgba(0,0,0,.25);
+    }
+    .mobile::before { content: ""; position: absolute; top: 8px; left: 50%; z-index: 10; width: 72px; height: 18px; border-radius: 20px; background: rgba(0,0,0,.82); transform: translateX(-50%); }
+    .mobile-brand { position: absolute; top: 34px; left: 18px; z-index: 6; font-size: 6px; font-weight: 700; }
+    .mobile-menu { position: absolute; top: 28px; right: 16px; z-index: 6; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid currentColor; border-radius: 50%; font-size: 12px; }
+    .mobile-title { position: absolute; z-index: 5; margin: 0; font-weight: 500; letter-spacing: -.06em; }
+    .mobile-copy { position: absolute; z-index: 5; margin: 0; font-size: 8px; line-height: 1.7; opacity: .62; }
+    .mobile-cta { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 8; display: flex; align-items: center; justify-content: space-between; min-height: 49px; padding: 5px 6px 5px 17px; border: 1px solid currentColor; border-radius: 18px; font-size: 8px; letter-spacing: .1em; }
+    .mobile-cta i { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 50%; background: currentColor; font-style: normal; }
+    .mobile-cta i::after { content: "↑"; color: var(--button-arrow, white); }
+    .specs { position: absolute; left: 58px; right: 58px; bottom: 45px; z-index: 5; display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.25fr; border-top: 1px solid var(--frame); font-size: 8px; line-height: 1.7; }
+    .specs div { padding: 17px 26px 0 0; }
+    .specs b { display: block; margin-bottom: 2px; font-size: 8px; }
+    .specs span { opacity: .58; letter-spacing: .12em; }
+
+    /* 01 — Cold White Archive */
+    .c1 { --board: #d7dcdb; --surface: #e6e9e6; --ink: #14191a; --frame: rgba(20,25,26,.25); --button-arrow: #eef1ee; }
+    .c1 .desktop { background: #dfe4e3 url('../assets/scenes/editorial/entry-desktop.webp') center/cover no-repeat; }
+    .c1 .desktop::before { content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(236,239,235,.12), transparent 55%); }
+    .c1 .hero-copy { left: 58px; top: 205px; width: 500px; }
+    .c1 .eyebrow { color: #8b2529; }
+    .c1 .hero-copy h2 { font: 500 79px/.84 Georgia, serif; }
+    .c1 .cta { border-color: rgba(20,25,26,.6); background: rgba(239,241,238,.2); }
+    .c1 .mobile { color: #14191a; background: #dfe4e3; }
+    .c1 .mobile .cast { position:absolute; left:17px; right:17px; bottom:56px; height:390px; background: url('../assets/scenes/editorial/entry-cast.webp') center bottom/contain no-repeat; filter: saturate(.58) contrast(.96); }
+    .c1 .mobile-title { top: 82px; left: 18px; font: 500 40px/.84 Georgia, serif; }
+    .c1 .mobile-copy { top: 160px; left: 19px; width: 210px; }
+    .c1 .mobile-cta { color: #14191a; background: rgba(238,240,235,.92); }
+
+    /* 02 — Velvet Signal */
+    .c2 { --board: #2b0d13; --surface: #100a0c; --ink: #eadfc9; --frame: rgba(234,223,201,.28); --button-arrow: #f1e6d1; }
+    .c2 .desktop { background: radial-gradient(circle at 75% 42%, #4a111b 0, #220a10 33%, #0d090a 72%); }
+    .c2 .desktop::before { content:""; position:absolute; inset:0; opacity:.52; background: linear-gradient(90deg,#0b0809 0 34%,transparent 63%), url('../assets/scenes/editorial/entry-cast.webp') 79% 48%/46% auto no-repeat; filter: sepia(.25) saturate(.92) contrast(1.08); }
+    .c2 .hero-copy { left: 62px; top: 178px; width: 550px; }
+    .c2 .eyebrow { color: #bc5c57; }
+    .c2 .hero-copy h2 { font: italic 500 86px/.87 Georgia, serif; }
+    .c2 .hero-copy p:not(.eyebrow) { color: #c3b49f; }
+    .c2 .cta { border-color:#a96a5f; color:#eadfc9; background:rgba(125,23,34,.18); }
+    .c2 .cta b { background:#9d2e38; }
+    .c2 .mobile { background: radial-gradient(circle at 50% 46%, #3a0e17, #11090b 72%); }
+    .c2 .mobile .cast { position:absolute; inset:96px 8px 52px; background:url('../assets/scenes/editorial/entry-cast.webp') center bottom/contain no-repeat; filter:sepia(.2) saturate(.85) brightness(.68); opacity:.76; }
+    .c2 .mobile-title { top: 82px; left: 18px; font: italic 500 42px/.82 Georgia, serif; }
+    .c2 .mobile-copy { left:19px; top:169px; width:205px; color:#d1c3ae; }
+    .c2 .mobile-cta { border-color:#8f4d4a; background:#8f2530; }
+    .c2 .mobile-cta i { background:#150a0c; }
+
+    /* 03 — Frequency Zero */
+    .c3 { --board:#0b1217; --surface:#0a1014; --ink:#dce0d8; --frame:rgba(185,205,209,.3); --button-arrow:#10181c; }
+    .c3 .desktop { background:#0a1014 url('../assets/scenes/editorial/lab-desktop.webp') center/cover no-repeat; }
+    .c3 .desktop::before { content:""; position:absolute; inset:0; background: linear-gradient(90deg,rgba(4,9,12,.94) 0 43%,rgba(4,9,12,.34) 73%), linear-gradient(0deg,rgba(4,9,12,.78),transparent 55%); }
+    .c3 .desktop .scan { position:absolute; top:88px; bottom:58px; left:48%; width:1px; background:#be3536; box-shadow:0 0 28px #e74745; }
+    .c3 .desktop .scan::after { content:"SIGNAL / 011"; position:absolute; top:12px; left:11px; color:#d85553; font:600 7px "Arial Narrow",sans-serif; letter-spacing:.22em; white-space:nowrap; }
+    .c3 .hero-copy { left:57px; top:176px; width:440px; }
+    .c3 .eyebrow { color:#e05a54; }
+    .c3 .hero-copy h2 { font: 300 88px/.77 "Arial Narrow","Bahnschrift Condensed",sans-serif; letter-spacing:-.03em; text-transform:uppercase; }
+    .c3 .hero-copy p:not(.eyebrow) { max-width:360px; color:#b7c2c1; }
+    .c3 .cta { border-radius:3px; border-color:rgba(220,224,216,.5); background:rgba(8,14,17,.48); backdrop-filter:blur(10px); }
+    .c3 .cta b { border-radius:2px; background:#dce0d8; }
+    .c3 .mobile { background:#071014 url('../assets/scenes/editorial/lab-mobile.webp') center/cover no-repeat; }
+    .c3 .mobile::after { z-index:1; background:linear-gradient(180deg,rgba(5,10,13,.26),rgba(5,10,13,.96) 64%); }
+    .c3 .mobile-title { left:18px; bottom:155px; font:300 47px/.79 "Arial Narrow","Bahnschrift Condensed",sans-serif; text-transform:uppercase; letter-spacing:-.025em; }
+    .c3 .mobile-copy { left:19px; bottom:107px; width:220px; color:#d0d8d4; }
+    .c3 .mobile-cta { border-radius:3px; background:#d8ded6; color:#0a1216; }
+    .c3 .mobile-cta i { border-radius:2px; background:#0c171c; }
+
+    /* 04 — Silver Negative */
+    .c4 { --board:#b8b7b1; --surface:#d5d3cc; --ink:#171717; --frame:rgba(23,23,23,.36); --button-arrow:#e7e4dc; }
+    .c4 .desktop { background:#d6d4cd; }
+    .c4 .desktop .photo { position:absolute; top:0; bottom:0; left:0; width:58%; background:url('../assets/scenes/editorial/rules-desktop.webp') 60% center/cover no-repeat; filter:grayscale(1) contrast(1.12); }
+    .c4 .desktop .photo::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 72%,#d6d4cd); }
+    .c4 .hero-copy { right:50px; top:161px; width:405px; }
+    .c4 .eyebrow { color:#751f26; }
+    .c4 .hero-copy h2 { font:500 70px/.86 Georgia,serif; }
+    .c4 .cta { border-radius:0; border:0; border-bottom:1px solid #171717; padding-left:0; }
+    .c4 .cta b { border-radius:0; }
+    .c4 .desktop .folio { position:absolute; left:31px; bottom:24px; z-index:4; color:#e4e1d9; font:600 9px "Arial Narrow",sans-serif; letter-spacing:.25em; }
+    .c4 .mobile { background:#d6d4cd; }
+    .c4 .mobile .photo { position:absolute; top:0; left:0; right:0; height:53%; background:url('../assets/scenes/editorial/rules-mobile.webp') center/cover no-repeat; filter:grayscale(1) contrast(1.1); }
+    .c4 .mobile .photo::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 67%,#d6d4cd); }
+    .c4 .mobile-title { left:18px; bottom:150px; font:500 38px/.84 Georgia,serif; }
+    .c4 .mobile-copy { left:19px; bottom:103px; width:220px; }
+    .c4 .mobile-cta { border-radius:0; border-width:0 0 1px; padding-left:0; }
+    .c4 .mobile-cta i { border-radius:0; }
+
+    /* 05 — After Eclipse */
+    .c5 { --board:#080b13; --surface:#080b12; --ink:#e8e1d4; --frame:rgba(232,225,212,.24); --button-arrow:#080b12; }
+    .c5 .desktop { background:radial-gradient(circle at 72% 49%,#1e2835 0,#0c111b 34%,#06080d 73%); }
+    .c5 .desktop::before { content:""; position:absolute; width:470px; height:470px; left:58%; top:50%; border:1px solid rgba(206,179,122,.42); border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 90px rgba(176,134,71,.08), inset 0 0 70px rgba(176,134,71,.05); }
+    .c5 .desktop .cast { position:absolute; z-index:2; top:44px; bottom:0; left:46%; width:46%; background:url('../assets/scenes/editorial/entry-cast.webp') center bottom/contain no-repeat; filter:saturate(.2) contrast(1.05) brightness(.7); opacity:.82; }
+    .c5 .hero-copy { left:58px; top:198px; width:560px; }
+    .c5 .eyebrow { color:#c9a765; }
+    .c5 .hero-copy h2 { font:400 87px/.84 Georgia,serif; }
+    .c5 .hero-copy p:not(.eyebrow) { color:#bbb7b0; }
+    .c5 .cta { border-color:#b79b67; color:#e8e1d4; }
+    .c5 .cta b { background:#d7c49f; }
+    .c5 .mobile { background:radial-gradient(circle at 50% 34%,#202b39,#090c13 64%); }
+    .c5 .mobile .eclipse { position:absolute; top:96px; left:50%; width:216px; height:216px; border:1px solid rgba(204,178,123,.45); border-radius:50%; transform:translateX(-50%); box-shadow:0 0 48px rgba(179,143,78,.08); }
+    .c5 .mobile .cast { position:absolute; top:80px; bottom:58px; left:22px; right:22px; background:url('../assets/scenes/editorial/entry-cast.webp') center bottom/contain no-repeat; filter:saturate(.15) brightness(.58); opacity:.88; }
+    .c5 .mobile-title { left:18px; top:76px; font:400 39px/.84 Georgia,serif; }
+    .c5 .mobile-copy { left:19px; top:157px; width:200px; color:#d0c8bb; }
+    .c5 .mobile-cta { border-color:#ae9462; background:rgba(9,12,18,.66); backdrop-filter:blur(12px); }
+    .c5 .mobile-cta i { background:#d9c8a6; }
+
+    /* 06 — Walkie Relay */
+    .c6 { --board:#b9b89c; --surface:#29332d; --ink:#f1ecd9; --frame:rgba(28,35,30,.42); --button-arrow:#263029; }
+    .c6 .desktop { background:#28322c url('../assets/scenes/editorial/party-desktop.webp') center/cover no-repeat; }
+    .c6 .desktop::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(26,34,29,.97) 0 43%,rgba(26,34,29,.52) 72%),linear-gradient(0deg,rgba(26,34,29,.82),transparent 58%); }
+    .c6 .hero-copy { left:56px; top:158px; width:490px; }
+    .c6 .eyebrow { color:#ff7a38; }
+    .c6 .hero-copy h2 { font:700 79px/.79 "Arial Narrow","Bahnschrift Condensed",sans-serif; letter-spacing:-.025em; text-transform:uppercase; }
+    .c6 .hero-copy p:not(.eyebrow) { color:#ddd7c2; max-width:370px; }
+    .c6 .desktop .frequency { position:absolute; z-index:4; right:58px; bottom:53px; display:flex; align-items:end; gap:8px; height:76px; }
+    .c6 .desktop .frequency i { display:block; width:3px; height:var(--h); background:#eee8d4; opacity:var(--o,.5); }
+    .c6 .desktop .dial { position:absolute; z-index:4; right:120px; top:145px; display:grid; place-items:center; width:286px; height:286px; border:1px solid rgba(239,233,213,.56); border-radius:50%; box-shadow:inset 0 0 0 18px rgba(31,40,34,.28); }
+    .c6 .desktop .dial::before { content:"88.3"; font:700 64px/1 "Arial Narrow",sans-serif; letter-spacing:-.05em; }
+    .c6 .desktop .dial::after { content:"HAWKINS FM · PARTY CHANNEL"; position:absolute; bottom:69px; font:600 7px "Arial Narrow",sans-serif; letter-spacing:.22em; color:#ff8245; }
+    .c6 .cta { border-radius:8px; border-color:#ff7a38; background:#ff7a38; color:#263029; }
+    .c6 .cta b { border-radius:5px; background:#f1ecd9; }
+    .c6 .mobile { background:#28322d; }
+    .c6 .mobile .speaker { position:absolute; top:95px; left:22px; right:22px; height:206px; border:1px solid rgba(241,236,217,.28); border-radius:22px; background:radial-gradient(circle,rgba(241,236,217,.34) 1.2px,transparent 1.4px) 0 0/9px 9px; }
+    .c6 .mobile .speaker::after { content:"88.3"; position:absolute; left:50%; top:50%; color:#f3ecd5; font:700 62px "Arial Narrow",sans-serif; letter-spacing:-.06em; transform:translate(-50%,-50%); text-shadow:0 4px 30px #1a211d; }
+    .c6 .mobile-title { left:20px; top:335px; font:700 39px/.82 "Arial Narrow",sans-serif; text-transform:uppercase; letter-spacing:-.02em; }
+    .c6 .mobile-copy { left:21px; top:420px; width:205px; }
+    .c6 .mobile-cta { border-radius:12px; border-color:#ff7a38; background:#ff7a38; color:#263029; }
+    .c6 .mobile-cta i { border-radius:8px; background:#f1ecd9; }
+
+    /* 07 — The Other Side */
+    .c7 { --board:#d0cec5; --surface:#dad8d0; --ink:#141414; --frame:rgba(20,20,20,.34); --button-arrow:#efeade; }
+    .c7 .desktop { background:#dad8d0; }
+    .c7 .desktop .world { position:absolute; left:0; right:0; height:50%; background:url('../assets/scenes/editorial/game-desktop.webp') center/cover no-repeat; filter:grayscale(1) contrast(1.04); }
+    .c7 .desktop .world.top { top:0; filter:grayscale(1) brightness(1.25) contrast(.82); opacity:.52; }
+    .c7 .desktop .world.bottom { bottom:0; transform:scaleY(-1); filter:sepia(.25) saturate(1.7) hue-rotate(300deg) brightness(.43) contrast(1.2); }
+    .c7 .desktop .divide { position:absolute; z-index:4; left:0; right:0; top:50%; height:1px; background:#9a2428; box-shadow:0 0 22px rgba(154,36,40,.5); }
+    .c7 .hero-copy { left:50%; top:50%; width:690px; text-align:center; transform:translate(-50%,-50%); }
+    .c7 .eyebrow { margin-bottom:11px; color:#84262a; }
+    .c7 .hero-copy h2 { font:500 76px/.82 Georgia,serif; }
+    .c7 .hero-copy h2 span { display:block; color:#e9e3d5; transform:scaleY(-1); text-shadow:0 1px 0 #6e2528; }
+    .c7 .hero-copy p:not(.eyebrow) { margin:13px auto 18px; max-width:420px; color:#e8dfd1; opacity:.72; }
+    .c7 .cta { border-color:#d9d1c2; color:#eee7d9; background:rgba(25,10,11,.42); backdrop-filter:blur(8px); }
+    .c7 .cta b { background:#8f292d; }
+    .c7 .mobile { background:#d7d5ce; }
+    .c7 .mobile .world { position:absolute; left:0; right:0; height:50%; background:url('../assets/scenes/editorial/game-mobile.webp') center/cover no-repeat; filter:grayscale(1) brightness(1.22); opacity:.48; }
+    .c7 .mobile .world.top { top:0; }
+    .c7 .mobile .world.bottom { bottom:0; opacity:.9; transform:scaleY(-1); filter:sepia(.25) saturate(1.6) hue-rotate(300deg) brightness(.38); }
+    .c7 .mobile-title { left:50%; top:237px; width:245px; color:#151515; text-align:center; font:500 42px/.82 Georgia,serif; transform:translateX(-50%); }
+    .c7 .mobile-title span { display:block; color:#eee8dc; transform:scaleY(-1); }
+    .c7 .mobile-copy { left:50%; top:328px; width:210px; color:#eee6d8; text-align:center; transform:translateX(-50%); opacity:.78; }
+    .c7 .mobile-cta { border-color:#d8d0c2; background:rgba(34,10,12,.68); color:#eee8dc; backdrop-filter:blur(9px); }
+    .c7 .mobile-cta i { background:#8f292d; }
+
+    /* 08 — Side B VHS */
+    .c8 { --board:#686079; --surface:#17131b; --ink:#f3eedf; --frame:rgba(243,238,223,.28); --button-arrow:#17131b; }
+    .c8 .desktop { background:linear-gradient(135deg,#17131b,#282033 55%,#18131b); }
+    .c8 .desktop .video { position:absolute; inset:0; opacity:.24; background:url('../assets/scenes/editorial/party-desktop.webp') center/cover no-repeat; filter:saturate(.4) hue-rotate(215deg) contrast(1.2); }
+    .c8 .desktop .tracking { position:absolute; z-index:3; left:0; right:0; top:33%; height:2px; background:#f24f59; box-shadow:0 12px rgba(103,197,190,.45),0 15px rgba(244,238,220,.18); }
+    .c8 .desktop .cassette { position:absolute; z-index:4; right:64px; top:142px; width:430px; height:304px; padding:34px; border:2px solid #e9e2d1; border-radius:19px; background:#26212c; box-shadow:18px 22px 0 #0e0b10; transform:rotate(2.5deg); }
+    .c8 .desktop .cassette::before { content:"SIDE B / HAWKINS / 1983"; display:block; padding:12px 16px; color:#19151c; background:#eee5cf; font:700 11px "Arial Narrow",sans-serif; letter-spacing:.18em; }
+    .c8 .desktop .reels { display:flex; justify-content:space-around; margin-top:42px; }
+    .c8 .desktop .reels i { width:92px; height:92px; border:12px dotted #d7d0c1; border-radius:50%; box-shadow:inset 0 0 0 13px #17131b; }
+    .c8 .hero-copy { left:57px; top:172px; width:500px; }
+    .c8 .eyebrow { color:#70c6bd; }
+    .c8 .hero-copy h2 { font:800 74px/.82 "Arial Narrow","Bahnschrift Condensed",sans-serif; text-transform:uppercase; letter-spacing:-.025em; }
+    .c8 .hero-copy p:not(.eyebrow) { color:#cec5d1; max-width:355px; }
+    .c8 .cta { border-radius:4px; background:#f1e9d7; color:#19151c; border-color:#f1e9d7; }
+    .c8 .cta b { border-radius:2px; background:#f0535c; }
+    .c8 .mobile { background:linear-gradient(155deg,#211a28,#100d13); }
+    .c8 .mobile .cassette { position:absolute; top:112px; left:20px; right:20px; height:234px; padding:21px; border:2px solid #e9e2d1; border-radius:16px; background:#292330; transform:rotate(-2deg); box-shadow:9px 11px 0 #09070a; }
+    .c8 .mobile .cassette::before { content:"SIDE B · 1983"; display:block; padding:9px; background:#eee5d1; color:#17131a; font:700 8px "Arial Narrow",sans-serif; letter-spacing:.18em; }
+    .c8 .mobile .reels { display:flex; justify-content:space-around; margin-top:34px; }
+    .c8 .mobile .reels i { width:61px; height:61px; border:8px dotted #d7d0c1; border-radius:50%; box-shadow:inset 0 0 0 9px #17131b; }
+    .c8 .mobile-title { left:20px; top:385px; font:800 42px/.79 "Arial Narrow",sans-serif; text-transform:uppercase; letter-spacing:-.02em; }
+    .c8 .mobile-copy { left:21px; top:469px; width:205px; }
+    .c8 .mobile-cta { border-radius:5px; background:#eee6d4; color:#17131b; }
+    .c8 .mobile-cta i { border-radius:3px; background:#f0535c; }
+
+    /* 09 — Flashlight Circle */
+    .c9 { --board:#090b0b; --surface:#050606; --ink:#ece7d9; --frame:rgba(236,231,217,.24); --button-arrow:#070808; }
+    .c9 .desktop { background:#040505; }
+    .c9 .desktop .dark-cast { position:absolute; inset:0; background:url('../assets/scenes/editorial/entry-desktop.webp') center/cover no-repeat; filter:grayscale(.75) brightness(.18); }
+    .c9 .desktop .beam { position:absolute; z-index:2; width:550px; height:550px; right:24px; top:76px; border-radius:50%; background:url('../assets/scenes/editorial/entry-desktop.webp') 78% center/1120px 720px no-repeat; filter:grayscale(.75) sepia(.1) brightness(.95); box-shadow:0 0 0 999px rgba(0,0,0,.1),inset 0 0 70px 22px rgba(255,242,200,.38),0 0 90px rgba(255,225,150,.12); }
+    .c9 .desktop .beam::after { content:"CURRENT PLAYER · JOY"; position:absolute; right:50px; bottom:38px; font:600 8px "Arial Narrow",sans-serif; letter-spacing:.2em; color:#2e2c26; }
+    .c9 .hero-copy { left:58px; top:185px; width:470px; }
+    .c9 .eyebrow { color:#d1b66f; }
+    .c9 .hero-copy h2 { font:400 82px/.84 Georgia,serif; }
+    .c9 .hero-copy p:not(.eyebrow) { color:#c4bfb3; max-width:340px; }
+    .c9 .cta { width:178px; height:64px; justify-content:space-between; border-color:#d0b46a; background:rgba(16,17,16,.72); }
+    .c9 .cta b { background:#e8d49f; }
+    .c9 .mobile { background:#040505; }
+    .c9 .mobile .dark-cast { position:absolute; inset:0; background:url('../assets/scenes/editorial/entry-cast.webp') center bottom/95% auto no-repeat; filter:grayscale(.8) brightness(.17); }
+    .c9 .mobile .beam { position:absolute; top:135px; left:50%; width:235px; height:235px; border-radius:50%; background:url('../assets/scenes/editorial/entry-cast.webp') center 31%/235px auto no-repeat; filter:grayscale(.75) sepia(.12) brightness(.9); transform:translateX(-50%); box-shadow:inset 0 0 48px 16px rgba(255,240,195,.42),0 0 70px rgba(255,228,154,.12); }
+    .c9 .mobile-title { left:19px; top:77px; font:400 39px/.84 Georgia,serif; }
+    .c9 .mobile-copy { left:20px; top:451px; width:210px; color:#d2cbbd; }
+    .c9 .mobile-cta { height:58px; border-color:#d0b46a; background:#0c0e0d; }
+    .c9 .mobile-cta i { background:#e7d39e; }
+
+    /* 10 — Yearbook 1983 */
+    .c10 { --board:#d8cfb7; --surface:#efe8d4; --ink:#1e2a42; --frame:rgba(30,42,66,.35); --button-arrow:#f2ead5; }
+    .c10 .desktop { background:#efe8d4; }
+    .c10 .desktop::before { content:""; position:absolute; inset:0; opacity:.16; background:repeating-linear-gradient(0deg,transparent 0 31px,#26436f 32px); }
+    .c10 .yearbook-grid { position:absolute; z-index:2; right:38px; top:74px; width:560px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; transform:rotate(1.4deg); }
+    .c10 .yearbook-grid figure { position:relative; margin:0; padding:7px 7px 22px; background:#f7f0dc; border:1px solid rgba(30,42,66,.34); box-shadow:3px 4px 0 rgba(30,42,66,.15); }
+    .c10 .yearbook-grid img { display:block; width:100%; aspect-ratio:1; object-fit:cover; filter:grayscale(.75) sepia(.12) contrast(1.04); }
+    .c10 .yearbook-grid figcaption { position:absolute; bottom:6px; left:7px; font:700 6px "Arial Narrow",sans-serif; letter-spacing:.12em; }
+    .c10 .yearbook-grid figure:nth-child(3) { outline:3px solid #ee6549; transform:rotate(-3deg); }
+    .c10 .yearbook-grid figure:nth-child(3)::after { content:"WHERE WERE YOU?"; position:absolute; top:-12px; right:-34px; padding:5px 7px; background:#f5d84e; color:#1d2940; font:700 7px "Comic Sans MS",cursive; transform:rotate(8deg); }
+    .c10 .hero-copy { left:58px; top:158px; width:450px; }
+    .c10 .eyebrow { color:#e95740; }
+    .c10 .hero-copy h2 { font:700 72px/.82 Georgia,serif; color:#1e2a42; }
+    .c10 .hero-copy p:not(.eyebrow) { color:#34445f; max-width:330px; }
+    .c10 .cta { border:2px solid #1e2a42; border-radius:7px; background:#f3d949; color:#1e2a42; box-shadow:5px 5px 0 #1e2a42; transform:rotate(-1deg); }
+    .c10 .cta b { border-radius:4px; background:#e95e47; }
+    .c10 .mobile { background:#efe8d4; color:#1e2a42; }
+    .c10 .mobile::after { z-index:1; opacity:.18; background:repeating-linear-gradient(0deg,transparent 0 25px,#26436f 26px); }
+    .c10 .mobile-title { left:18px; top:77px; font:700 39px/.82 Georgia,serif; }
+    .c10 .mobile-copy { left:19px; top:160px; width:210px; color:#34445f; }
+    .c10 .mobile-collage { position:absolute; z-index:3; left:20px; right:20px; top:220px; display:grid; grid-template-columns:repeat(3,1fr); gap:7px; transform:rotate(-1.5deg); }
+    .c10 .mobile-collage img { width:100%; aspect-ratio:1; object-fit:cover; padding:4px 4px 14px; background:#f8f0dc; border:1px solid #7d8490; filter:grayscale(.8) sepia(.1); }
+    .c10 .mobile-collage img:nth-child(2) { outline:3px solid #ee6549; transform:rotate(4deg); }
+    .c10 .mobile-cta { z-index:8; border:2px solid #1e2a42; border-radius:8px; background:#f3d949; box-shadow:4px 4px 0 #1e2a42; color:#1e2a42; }
+    .c10 .mobile-cta i { border-radius:5px; background:#e95e47; }
+  </style>
+</head>
+<body>
+  <section class="board c1" data-concept="01">
+    <header class="sheet-head"><div><p class="concept-no">Direction 01 · Quiet Prestige</p><h1>冷白档案馆 / The White Archive</h1></div><div class="sheet-meta"><span>Editorial Mystery</span><div class="swatches"><i style="--swatch:#e6e9e6"></i><i style="--swatch:#9eafb8"></i><i style="--swatch:#14191a"></i><i style="--swatch:#8b2529"></i></div></div></header>
+    <div class="desktop"><span class="brand">Stranger Talk</span><div class="utility"><span>Signal restored</span><i>♪</i><i>••</i></div><div class="hero-copy"><p class="eyebrow">Hawkins · 1983 · File 011</p><h2>Hawkins<br>After Dark.</h2><p>把问题留在公共屏幕，把答案留在彼此之间。今晚，每个人都会成为故事的一部分。</p><button class="cta">进入故事 <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">Stranger Talk</span><span class="mobile-menu">••</span><div class="cast"></div><h2 class="mobile-title">Hawkins<br>After Dark.</h2><p class="mobile-copy">A social game for the room.<br>信号将在午夜恢复。</p><div class="mobile-cta">进入故事<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Georgia Display × Segoe UI × Condensed Microcopy</span></div><div><b>Palette</b><span>Porcelain / Ice Blue / Ink / Oxblood</span></div><div><b>Button</b><span>Hairline Capsule + Solid Orb</span></div><div><b>Motion</b><span>Soft focus reveal · 180ms press feedback</span></div></footer>
+  </section>
+
+  <section class="board c2" data-concept="02">
+    <header class="sheet-head"><div><p class="concept-no">Direction 02 · Cinematic Ritual</p><h1>绛红夜场 / Velvet Signal</h1></div><div class="sheet-meta"><span>Noir Theatre</span><div class="swatches"><i style="--swatch:#100a0c"></i><i style="--swatch:#4a111b"></i><i style="--swatch:#9d2e38"></i><i style="--swatch:#eadfc9"></i></div></div></header>
+    <div class="desktop"><span class="brand">Stranger Talk</span><div class="utility"><span>Midnight transmission</span><i>♪</i><i>••</i></div><div class="hero-copy"><p class="eyebrow">One night · Twelve secrets</p><h2>When the<br>signal dies.</h2><p>霍金斯的夜晚从不真正安静。召集同伴，让每一个答案改变房间里的空气。</p><button class="cta">召集同伴 <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">Stranger Talk</span><span class="mobile-menu">••</span><div class="cast"></div><h2 class="mobile-title">When the<br>signal dies.</h2><p class="mobile-copy">十二轮。一个房间。<br>没有人能保持沉默。</p><div class="mobile-cta">召集同伴<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Italic Old Style Serif × Warm Humanist Sans</span></div><div><b>Palette</b><span>Velvet Black / Oxblood / Dust Rose / Ivory</span></div><div><b>Button</b><span>Wine Capsule + Dark Core</span></div><div><b>Motion</b><span>Curtain crossfade · controlled 220ms settle</span></div></footer>
+  </section>
+
+  <section class="board c3" data-concept="03">
+    <header class="sheet-head"><div><p class="concept-no">Direction 03 · Analog Intelligence</p><h1>零号频率 / Frequency Zero</h1></div><div class="sheet-meta"><span>Lab Broadcast</span><div class="swatches"><i style="--swatch:#071014"></i><i style="--swatch:#27343a"></i><i style="--swatch:#dce0d8"></i><i style="--swatch:#d94a46"></i></div></div></header>
+    <div class="desktop"><span class="brand">ST / 011</span><div class="utility"><span>Room signal · stable</span><i>♪</i><i>••</i></div><div class="scan"></div><div class="hero-copy"><p class="eyebrow">Hawkins National Laboratory</p><h2>Signal<br>Zero.</h2><p>公共屏幕保存问题，房间保存答案。所有操作被压缩成清晰、直接的信号控制。</p><button class="cta">Open transmission <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">ST / 011</span><span class="mobile-menu">••</span><h2 class="mobile-title">Signal<br>Zero.</h2><p class="mobile-copy">HNL transmission ready.<br>点击开始接收问题。</p><div class="mobile-cta">Open transmission<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Condensed Grotesk × Monospaced Telemetry</span></div><div><b>Palette</b><span>Night Navy / Gunmetal / Phosphor / Alarm Red</span></div><div><b>Button</b><span>Technical Rectangle + Signal Block</span></div><div><b>Motion</b><span>Scanline wipe · no bounce · instant state response</span></div></footer>
+  </section>
+
+  <section class="board c4" data-concept="04">
+    <header class="sheet-head"><div><p class="concept-no">Direction 04 · Fashion Editorial</p><h1>银盐底片 / Silver Negative</h1></div><div class="sheet-meta"><span>Monochrome Archive</span><div class="swatches"><i style="--swatch:#d5d3cc"></i><i style="--swatch:#999994"></i><i style="--swatch:#171717"></i><i style="--swatch:#751f26"></i></div></div></header>
+    <div class="desktop"><span class="brand">Stranger Talk®</span><div class="utility"><span>Archive 1983</span><i>♪</i><i>••</i></div><div class="photo"></div><span class="folio">HAWKINS / INDIANA / 1983</span><div class="hero-copy"><p class="eyebrow">Issue No. 011 · House Rules</p><h2>The archive<br>is open.</h2><p>像翻阅一本未经公开的档案：更少装饰、更强排版、更明确的节奏，让角色与问题成为真正的主角。</p><button class="cta">开始翻阅 <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">Stranger Talk®</span><span class="mobile-menu">••</span><div class="photo"></div><h2 class="mobile-title">The archive<br>is open.</h2><p class="mobile-copy">Issue 011 · Hawkins, Indiana<br>三条规则，一段夜晚。</p><div class="mobile-cta">开始翻阅<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Fashion Serif × Neutral Swiss Sans</span></div><div><b>Palette</b><span>Silver Gelatin / Concrete / Carbon / Dried Blood</span></div><div><b>Button</b><span>Underlined Editorial Action</span></div><div><b>Motion</b><span>Contact-sheet slide · 40ms stagger · crisp exit</span></div></footer>
+  </section>
+
+  <section class="board c5" data-concept="05">
+    <header class="sheet-head"><div><p class="concept-no">Direction 05 · Signature Mystery</p><h1>日蚀之后 / After Eclipse</h1></div><div class="sheet-meta"><span>Quiet Supernatural</span><div class="swatches"><i style="--swatch:#080b13"></i><i style="--swatch:#202b39"></i><i style="--swatch:#d7c49f"></i><i style="--swatch:#e8e1d4"></i></div></div></header>
+    <div class="desktop"><span class="brand">Stranger Talk</span><div class="utility"><span>Beyond Hawkins</span><i>♪</i><i>••</i></div><div class="cast"></div><div class="hero-copy"><p class="eyebrow">The night remembers everything</p><h2>After<br>eclipse.</h2><p>不复制八十年代，而是提炼它的未知感。日蚀、余光和沉默构成一套更像独立电影的品牌语言。</p><button class="cta">进入夜幕 <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">Stranger Talk</span><span class="mobile-menu">••</span><div class="eclipse"></div><div class="cast"></div><h2 class="mobile-title">After<br>eclipse.</h2><p class="mobile-copy">What the night keeps,<br>the room must reveal.</p><div class="mobile-cta">进入夜幕<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Quiet Literary Serif × Minimal Sans</span></div><div><b>Palette</b><span>Eclipse / Midnight Blue / Champagne / Bone</span></div><div><b>Button</b><span>Floating Halo Capsule</span></div><div><b>Motion</b><span>Orb parallax · depth crossfade · spring response 0.4</span></div></footer>
+  </section>
+
+  <section class="board c6" data-concept="06">
+    <header class="sheet-head"><div><p class="concept-no">Direction 06 · Shared Object</p><h1>对讲机接力 / Walkie Relay</h1></div><div class="sheet-meta"><span>Tactile Social Play</span><div class="swatches"><i style="--swatch:#29332d"></i><i style="--swatch:#b9b89c"></i><i style="--swatch:#f1ecd9"></i><i style="--swatch:#ff7a38"></i></div></div></header>
+    <div class="desktop"><span class="brand">Hawkins Party Radio</span><div class="utility"><span>Channel open</span><i>♪</i><i>••</i></div><div class="dial"></div><div class="frequency"><i style="--h:18px"></i><i style="--h:43px;--o:.8"></i><i style="--h:28px"></i><i style="--h:66px;--o:1"></i><i style="--h:39px"></i><i style="--h:74px;--o:.9"></i><i style="--h:22px"></i><i style="--h:51px"></i><i style="--h:31px"></i></div><div class="hero-copy"><p class="eyebrow">Party channel · 88.3 FM</p><h2>Can you<br>hear me?</h2><p>把手机变成一支对讲机：按住发言，松开交棒。公共屏幕显示谁正在占用频道。</p><button class="cta">按住连接频道 <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">Hawkins Radio</span><span class="mobile-menu">••</span><div class="speaker"></div><h2 class="mobile-title">Push to<br>talk.</h2><p class="mobile-copy">按住按钮发言，松开后把频道交给下一位玩家。</p><div class="mobile-cta">按住连接频道<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Radio Condensed × Friendly Utility Sans</span></div><div><b>Palette</b><span>Field Olive / Bakelite / Paper / Safety Orange</span></div><div><b>Clever Hook</b><span>Hold-to-talk turns the phone into a shared prop</span></div><div><b>Motion</b><span>Live waveform · pressure feedback · instant release</span></div></footer>
+  </section>
+
+  <section class="board c7" data-concept="07">
+    <header class="sheet-head"><div><p class="concept-no">Direction 07 · Spatial Metaphor</p><h1>另一侧 / The Other Side</h1></div><div class="sheet-meta"><span>Mirror World</span><div class="swatches"><i style="--swatch:#dad8d0"></i><i style="--swatch:#151515"></i><i style="--swatch:#8f292d"></i><i style="--swatch:#eee8dc"></i></div></div></header>
+    <div class="desktop"><span class="brand">Stranger Talk</span><div class="utility"><span>World alignment · 50%</span><i>♪</i><i>••</i></div><div class="world top"></div><div class="world bottom"></div><div class="divide"></div><div class="hero-copy"><p class="eyebrow">One room · Two realities</p><h2>This side.<span>The other side.</span></h2><p>每次揭牌，界面沿着中线翻入另一侧；答案结束后再返回现实世界。</p><button class="cta">Cross the line <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">Stranger Talk</span><span class="mobile-menu">••</span><div class="world top"></div><div class="world bottom"></div><h2 class="mobile-title">This side.<span>The other side.</span></h2><p class="mobile-copy">滑过中线，揭开另一侧的问题。</p><div class="mobile-cta">Cross the line<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Mirrored Literary Serif × Quiet Sans</span></div><div><b>Palette</b><span>Daylight / Carbon / Upside Red / Bone</span></div><div><b>Clever Hook</b><span>The whole interface physically crosses worlds</span></div><div><b>Motion</b><span>1:1 drag across the seam · reversible world flip</span></div></footer>
+  </section>
+
+  <section class="board c8" data-concept="08">
+    <header class="sheet-head"><div><p class="concept-no">Direction 08 · Recorded Memory</p><h1>录像带 B 面 / Side B</h1></div><div class="sheet-meta"><span>VHS Object UI</span><div class="swatches"><i style="--swatch:#17131b"></i><i style="--swatch:#686079"></i><i style="--swatch:#70c6bd"></i><i style="--swatch:#f0535c"></i></div></div></header>
+    <div class="desktop"><span class="brand">Stranger Talk Video Club</span><div class="utility"><span>Tracking · stable</span><i>▶</i><i>••</i></div><div class="video"></div><div class="tracking"></div><div class="cassette"><div class="reels"><i></i><i></i></div></div><div class="hero-copy"><p class="eyebrow">Tape 011 · Side B · Unclassified</p><h2>Be kind.<br>Reveal.</h2><p>每一轮是一段被封存的录像。播放揭题、暂停讨论、快进进入下一位玩家。</p><button class="cta">▶ Play the first tape <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">ST Video Club</span><span class="mobile-menu">••</span><div class="cassette"><div class="reels"><i></i><i></i></div></div><h2 class="mobile-title">Be kind.<br>Reveal.</h2><p class="mobile-copy">Tape 011 · Side B<br>这盘录像从未公开。</p><div class="mobile-cta">▶ Play the first tape<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Video Condensed × Label Mono</span></div><div><b>Palette</b><span>VHS Black / Dust Purple / Tracking Cyan / Coral</span></div><div><b>Clever Hook</b><span>Game states map to play, pause and fast-forward</span></div><div><b>Motion</b><span>Tracking slip · reel progress · 160ms transport controls</span></div></footer>
+  </section>
+
+  <section class="board c9" data-concept="09">
+    <header class="sheet-head"><div><p class="concept-no">Direction 09 · Collective Attention</p><h1>手电筒俱乐部 / Flashlight Circle</h1></div><div class="sheet-meta"><span>Shared Spotlight</span><div class="swatches"><i style="--swatch:#050606"></i><i style="--swatch:#242825"></i><i style="--swatch:#e8d49f"></i><i style="--swatch:#ece7d9"></i></div></div></header>
+    <div class="desktop"><span class="brand">Stranger Talk</span><div class="utility"><span>Lights out</span><i>◉</i><i>••</i></div><div class="dark-cast"></div><div class="beam"></div><div class="hero-copy"><p class="eyebrow">Find who the room chose</p><h2>Pass the<br>light.</h2><p>移动光束寻找本轮主角；只有被全场“照亮”的角色和问题会清晰出现。</p><button class="cta">Hold to reveal <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">Stranger Talk</span><span class="mobile-menu">••</span><div class="dark-cast"></div><div class="beam"></div><h2 class="mobile-title">Pass the<br>light.</h2><p class="mobile-copy">移动手机，让手电光落在当前玩家身上。</p><div class="mobile-cta">Hold to reveal<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Warm Story Serif × Invisible Utility Sans</span></div><div><b>Palette</b><span>Lights-out Black / Pine / Flashlight Gold / Bone</span></div><div><b>Clever Hook</b><span>The room searches together before every reveal</span></div><div><b>Motion</b><span>Pointer-following beam · velocity softness · no idle loop</span></div></footer>
+  </section>
+
+  <section class="board c10" data-concept="10">
+    <header class="sheet-head"><div><p class="concept-no">Direction 10 · Social Memory</p><h1>霍金斯年鉴 / Hawkins Yearbook</h1></div><div class="sheet-meta"><span>Playful Archive</span><div class="swatches"><i style="--swatch:#efe8d4"></i><i style="--swatch:#1e2a42"></i><i style="--swatch:#f3d949"></i><i style="--swatch:#e95e47"></i></div></div></header>
+    <div class="desktop"><span class="brand">Hawkins High · Class of 1983</span><div class="utility"><span>Property of AV Club</span><i>★</i><i>••</i></div><div class="yearbook-grid">
+      <figure><img src="../assets/portraits/thumbs/eleven.webp"><figcaption>ELEVEN · 011</figcaption></figure><figure><img src="../assets/portraits/thumbs/mike-wheeler.webp"><figcaption>MIKE · 002</figcaption></figure><figure><img src="../assets/portraits/thumbs/henry.webp"><figcaption>HENRY · 001</figcaption></figure><figure><img src="../assets/portraits/thumbs/dustin-henderson.webp"><figcaption>DUSTIN · 004</figcaption></figure><figure><img src="../assets/portraits/thumbs/lucas-sinclair.webp"><figcaption>LUCAS · 005</figcaption></figure><figure><img src="../assets/portraits/thumbs/max-mayfield.webp"><figcaption>MAX · 006</figcaption></figure><figure><img src="../assets/portraits/thumbs/nancy-wheeler.webp"><figcaption>NANCY · 007</figcaption></figure><figure><img src="../assets/portraits/thumbs/steve-harrington.webp"><figcaption>STEVE · 009</figcaption></figure><figure><img src="../assets/portraits/thumbs/robin-buckley.webp"><figcaption>ROBIN · 010</figcaption></figure><figure><img src="../assets/portraits/thumbs/jim-hopper.webp"><figcaption>HOPPER · 011</figcaption></figure><figure><img src="../assets/portraits/thumbs/joyce-byers.webp"><figcaption>JOYCE · 012</figcaption></figure><figure><img src="../assets/portraits/thumbs/eddie-munson.webp"><figcaption>EDDIE · 014</figcaption></figure>
+    </div><div class="hero-copy"><p class="eyebrow">Class of 1983 · Confidential edition</p><h2>Most likely<br>to disappear.</h2><p>角色选择像翻同学录；每轮答案会变成圈选、批注和贴纸，最终生成属于这场聚会的年鉴页。</p><button class="cta">翻开年鉴 <b></b></button></div></div>
+    <div class="mobile"><span class="mobile-brand">Hawkins High · 1983</span><span class="mobile-menu">••</span><h2 class="mobile-title">Most likely<br>to disappear.</h2><p class="mobile-copy">今晚的答案，会留在这本年鉴里。</p><div class="mobile-collage"><img src="../assets/portraits/thumbs/eleven.webp"><img src="../assets/portraits/thumbs/henry.webp"><img src="../assets/portraits/thumbs/dustin-henderson.webp"><img src="../assets/portraits/thumbs/max-mayfield.webp"><img src="../assets/portraits/thumbs/steve-harrington.webp"><img src="../assets/portraits/thumbs/robin-buckley.webp"></div><div class="mobile-cta">翻开年鉴<i></i></div></div>
+    <footer class="specs"><div><b>Typography</b><span>Yearbook Serif × School Utility Sans × Notes</span></div><div><b>Palette</b><span>Notebook / School Navy / Highlighter / Coral Ink</span></div><div><b>Clever Hook</b><span>Every answer leaves a visible annotation in the yearbook</span></div><div><b>Motion</b><span>Page flick · sticker snap · 40ms portrait stagger</span></div></footer>
+  </section>
+</body>
+</html>
