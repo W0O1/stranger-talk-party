@@ -23,7 +23,7 @@ async function addPlayers(page) {
     await page.locator('[data-action="add-player"]').click();
   }
   const firstPlayer = await page.locator('#roster .roster-person').first().textContent();
-  if (!firstPlayer.includes('Jelly') || !firstPlayer.includes('HENRY')) throw new Error('Subject 001 must register as Henry');
+  if (!firstPlayer.includes('Jelly') || !firstPlayer.includes('ELEVEN')) throw new Error('Eleven must be the initial character selection');
 }
 
 async function revealCurrent(page) {
@@ -68,13 +68,14 @@ async function revealCurrent(page) {
     const signal = await page.locator('body').getAttribute('data-signal');
     if (round === 1) {
       await page.locator('[data-action="ability"]').click();
-      if ((await page.locator('#abilityButton small').textContent()) !== 'USED') throw new Error('Once-per-game ability was not consumed');
-    }
-    if (round === 3) {
-      await page.locator('[data-action="ability"]').click();
       await page.locator('#abilityConsentDialog[open]').waitFor();
       await page.locator('#declineAbility').click();
       if ((await page.locator('#abilityButton small').textContent()) === 'USED') throw new Error('Declined targeted ability was consumed');
+      await page.locator('[data-action="ability"]').click();
+      await page.locator('#abilityConsentDialog[open]').waitFor();
+      await page.locator('#confirmAbility').click();
+      await page.waitForFunction(() => document.querySelector('#abilityButton small')?.textContent === 'USED');
+      if ((await page.locator('#abilityButton small').textContent()) !== 'USED') throw new Error('Confirmed once-per-game ability was not consumed');
     }
     if (round === 5) await page.screenshot({ path: path.join(out, '04-deep-desktop.jpg'), type: 'jpeg', quality: 93 });
     if (signal === 'special') await page.screenshot({ path: path.join(out, '05-special-desktop.jpg'), type: 'jpeg', quality: 93 });

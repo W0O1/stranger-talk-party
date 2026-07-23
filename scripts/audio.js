@@ -1,6 +1,6 @@
 import { TRACKS } from './config.js';
 
-const DEFAULTS = { master: 0.75, music: 0.54, sfx: 0.72, muted: true };
+const DEFAULTS = { master: 0.75, music: 0.13, sfx: 0.54, muted: false };
 
 class AudioDirector {
   constructor() {
@@ -9,11 +9,21 @@ class AudioDirector {
     this.audio.loop = true;
     this.audio.preload = 'metadata';
     this.audio.volume = 0;
-    this.currentScene = null;
+    this.currentScene = 'entry';
+    this.audio.src = TRACKS.entry;
     this.ctx = null;
     this.fadeFrame = 0;
     this.unlocked = false;
     document.addEventListener('visibilitychange', () => this.handleVisibility());
+    const startAudio = async () => {
+      if (this.unlocked) return;
+      await this.unlock();
+      if (this.settings.muted) return;
+      try { await this.audio.play(); await this.fadeTo(this.effectiveMusic(), 420); }
+      catch { this.renderStatus(); }
+    };
+    document.addEventListener('pointerdown', startAudio, { once: true, capture: true });
+    document.addEventListener('keydown', startAudio, { once: true, capture: true });
   }
 
   load() {
@@ -99,6 +109,13 @@ class AudioDirector {
 
   cue(name) {
     const cues = {
+      tap: [{ frequency: 320, endFrequency: 360, duration: 0.045, type: 'sine', volume: 0.06 }],
+      step: [{ frequency: 260, endFrequency: 330, duration: 0.06, type: 'triangle', volume: 0.075 }],
+      back: [{ frequency: 330, endFrequency: 250, duration: 0.07, type: 'triangle', volume: 0.07 }],
+      confirm: [
+        { frequency: 392, endFrequency: 440, duration: 0.07, type: 'sine', volume: 0.085 },
+        { frequency: 523, endFrequency: 587, duration: 0.09, type: 'sine', volume: 0.07 }
+      ],
       enter: [{ frequency: 92, endFrequency: 184, duration: 0.7, type: 'sine', volume: 0.22 }],
       door: [{ frequency: 140, endFrequency: 70, duration: 0.35, type: 'triangle', volume: 0.16 }],
       select: [{ frequency: 540, endFrequency: 620, duration: 0.07, type: 'sine', volume: 0.12 }],

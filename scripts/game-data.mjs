@@ -139,7 +139,7 @@ export const RULES = [
 ];
 
 export const TRACKS = {
-  entry:'assets/audio/playlist/01_Main Theme.mp3', rules:'assets/audio/playlist/02_Kids.mp3', party:'assets/audio/playlist/10_Nancy and Barb.mp3', game:'assets/audio/playlist/09_Kids Two.mp3', report:'assets/audio/playlist/04_Eulogy.mp3'
+  entry:'assets/audio/playlist/01_Main Theme.mp3', rules:"assets/audio/playlist/03_This Isn't You.mp3", party:'assets/audio/playlist/10_Nancy and Barb.mp3', game:'assets/audio/playlist/09_Kids Two.mp3', report:'assets/audio/playlist/04_Eulogy.mp3'
 };
 
 export const SCENES = {
