@@ -17,7 +17,7 @@
 
   <header class="global-bar">
     <button class="wordmark" data-action="home">STRANGER TALK PARTY</button>
-    <div class="global-state"><span id="signalLabel">SIGNAL MUTED</span><button class="icon-button" data-action="audio-settings" aria-label="打开声音控制" aria-haspopup="dialog">♪</button><button class="icon-button" data-action="fullscreen" aria-label="切换全屏">□</button></div>
+    <div class="global-state"><span id="signalLabel">SIGNAL ONLINE</span><button class="icon-button" data-action="audio-settings" aria-label="打开声音控制" aria-haspopup="dialog">♪</button><button class="icon-button" data-action="fullscreen" aria-label="切换全屏">□</button></div>
   </header>
 
   <main>
@@ -25,9 +25,8 @@
       <div class="scene" data-scene="entry"></div>
       <div class="entry-copy">
         <p class="kicker">HAWKINS · INDIANA · 1983</p>
-        <h1>Stranger<br>Talk Party</h1>
-        <p>朋友围绕同一个信号，从轻松问题进入 White Void，并共同面对来自颠倒世界的异常事件。</p>
-        <button class="primary-action" data-action="rules"><span>进入 Hawkins</span><i>↗</i></button>
+        <h1><span>Strangers</span><span>Talk.</span></h1>
+        <button class="primary-action" data-action="rules"><span>进入今晚的故事</span></button>
       </div>
       <p class="archive-coordinate">FILE 001 · FRIENDS DON'T LIE · STRANGERS TALK</p>
     </section>
@@ -41,8 +40,8 @@
 
     <section class="screen party" data-view="party">
       <div class="scene" data-scene="party"></div>
-      <div class="party-copy"><p class="kicker">SUBJECT INDEX · <span id="playerCount">0 / 8 PLAYERS</span></p><h2>Assemble<br>the Party.</h2><p>输入名字并选择一份 Hawkins 身份。每个角色拥有一次能力，001 对应 Henry。</p><label>PLAYER NAME<input id="playerName" maxlength="16" autocomplete="off" placeholder="输入玩家名字"></label><div id="roster" class="roster"></div></div>
-      <article class="character-file"><figure><img id="featuredPortrait" alt=""><figcaption>SUBJECT <span id="subjectNumber">001</span></figcaption></figure><div><p class="kicker">CURRENT SELECTION</p><h3 id="featuredName">HENRY</h3><strong id="abilityName"></strong><p id="abilityDescription"></p></div></article>
+      <div class="party-copy"><p class="kicker">SUBJECT INDEX · <span id="playerCount">0 / 8 PLAYERS</span></p><h2>Assemble<br>the Party.</h2><p>输入名字并选择一份 Hawkins 身份。每个角色拥有一次能力，001 对应 Henry。</p><label>PLAYER NAME<input id="playerName" maxlength="16" autocomplete="off" placeholder="输入玩家名字"></label><div id="roster" class="roster" role="list" aria-label="已确认玩家"></div></div>
+      <article class="character-file"><figure><img id="featuredPortrait" alt=""></figure><div><p class="kicker">CURRENT SELECTION</p><h3 id="featuredName">HENRY</h3><strong id="abilityName"></strong><p id="abilityDescription"></p></div></article>
       <div class="character-dock"><button data-action="characters-prev" aria-label="上一组角色">←</button><div id="characterRail" class="character-rail" role="listbox"></div><button data-action="characters-next" aria-label="下一组角色">→</button><button class="secondary-action" data-action="add-player">确认角色</button><button id="startButton" class="primary-action compact" data-action="start" disabled><span>开始游戏</span><i>↗</i></button></div>
     </section>
 
@@ -79,7 +78,7 @@
   <dialog id="protocolDialog" class="archive-dialog"><form method="dialog"><button class="dialog-close" value="close" aria-label="关闭">×</button><p class="kicker">ACTIVE PROTOCOL</p><h2 id="protocolTitle">Signal stable.</h2><p id="protocolText">当前没有生效的特殊协议。</p><button id="clearProtocol" class="secondary-action" data-action="clear-protocol">解除协议</button></form></dialog>
   <dialog id="abilityConsentDialog" class="archive-dialog"><form method="dialog"><p class="kicker">CONSENT CHECK</p><h2>邀请，不是指定</h2><p id="abilityConsentText">这项能力需要另一名玩家自愿参与。拒绝不会消耗能力。</p><div class="dialog-actions"><button id="declineAbility" value="close" class="secondary-action">暂不使用</button><button id="confirmAbility" value="default" class="primary-action compact"><span>已有玩家同意</span><i>↗</i></button></div></form></dialog>
   <dialog id="timerDialog" class="archive-dialog"><form method="dialog"><button class="dialog-close" value="close" aria-label="关闭">×</button><p class="kicker">ROOM TIMER</p><h2 id="timerReadout">00:00</h2><p>计时只帮助控制节奏，不限制任何玩家表达或关闭大门。</p><div class="timer-presets"><button type="button" data-seconds="30">30s</button><button type="button" data-seconds="60">1m</button><button type="button" data-seconds="120">2m</button><button type="button" data-seconds="0">STOP</button></div></form></dialog>
-  <dialog id="audioDialog" class="archive-dialog audio-dialog"><form method="dialog"><button class="dialog-close" value="close" aria-label="关闭">×</button><p class="kicker">SIGNAL CONTROL</p><h2>Sound Archive</h2><p>背景音乐建立 Hawkins 氛围，音效只会出现在揭牌、选择与特殊事件等关键时刻。</p><button id="audioToggle" type="button" class="audio-switch" aria-pressed="false"><span><b id="audioState">SIGNAL MUTED</b><small>总声音</small></span><i aria-hidden="true"></i></button><div class="audio-levels"><label><span>MUSIC</span><output id="musicValue">54</output><input id="musicLevel" type="range" min="0" max="100" value="54"></label><label><span>SFX</span><output id="sfxValue">72</output><input id="sfxLevel" type="range" min="0" max="100" value="72"></label></div></form></dialog>
+  <dialog id="audioDialog" class="archive-dialog audio-dialog"><form method="dialog"><button class="dialog-close" value="close" aria-label="关闭">×</button><p class="kicker">SIGNAL CONTROL</p><h2>Sound Archive</h2><button id="audioToggle" type="button" class="audio-switch" aria-pressed="true"><span><b id="audioState">SIGNAL ONLINE</b><small>总声音</small></span><i aria-hidden="true"></i></button><div class="audio-levels"><label><span>MUSIC</span><output id="musicValue">13</output><input id="musicLevel" type="range" min="0" max="100" value="13"></label><label><span>SFX</span><output id="sfxValue">54</output><input id="sfxLevel" type="range" min="0" max="100" value="54"></label></div></form></dialog>
 
   <script type="module" src="scripts/phase-one.js"></script>
 </body>
